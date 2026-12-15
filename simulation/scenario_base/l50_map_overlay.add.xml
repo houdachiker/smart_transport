@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poly id="l50-route-0" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4609.12,2245.65 4613.66,2252.30 4615.94,2255.59 4619.57,2259.97 4621.86,2262.18 4630.78,2270.18 4659.08,2294.24 4718.78,2346.31 4769.89,2390.70 4777.34,2397.55" />
+    <poly id="l50-route-1" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4787.67,2407.49 4799.34,2419.27 4810.07,2431.12" />
+    <poly id="l50-route-2" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4825.37,2448.37 4829.92,2453.53 4849.02,2478.24 4867.20,2508.46" />
+    <poly id="l50-route-3" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4877.87,2527.12 4912.33,2590.35" />
+    <poly id="l50-route-4" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4919.28,2603.40 4922.45,2609.47" />
+    <poly id="l50-route-5" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4924.77,2613.91 4986.40,2731.89" />
+    <poly id="l50-route-6" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="4998.77,2755.49 5011.08,2778.81" />
+    <poly id="l50-route-7" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5015.58,2787.44 5036.58,2827.79" />
+    <poly id="l50-route-8" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5041.13,2836.52 5046.77,2847.27" />
+    <poly id="l50-route-9" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5058.17,2855.86 5085.61,2825.07" />
+    <poly id="l50-route-10" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5088.86,2821.11 5089.80,2819.89" />
+    <poly id="l50-route-11" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5104.89,2802.95 5139.65,2763.36" />
+    <poly id="l50-route-12" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5143.53,2759.08 5145.55,2756.92" />
+    <poly id="l50-route-13" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5153.39,2747.15 5153.44,2746.96" />
+    <poly id="l50-route-14" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5160.14,2737.67 5160.31,2737.56" />
+    <poly id="l50-route-15" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5164.33,2726.81 5164.81,2726.06" />
+    <poly id="l50-route-16" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5167.38,2721.60 5219.72,2619.40 5224.55,2609.98 5237.56,2584.89" />
+    <poly id="l50-route-17" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5239.94,2580.31 5251.37,2558.30" />
+    <poly id="l50-route-18" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5255.70,2549.96 5289.32,2485.25" />
+    <poly id="l50-route-19" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5291.58,2480.85 5292.33,2479.37 5292.51,2478.98" />
+    <poly id="l50-route-20" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5299.50,2466.34 5299.56,2466.15" />
+    <poly id="l50-route-21" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5306.09,2457.38 5306.25,2457.27" />
+    <poly id="l50-route-22" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5316.89,2457.69 5317.05,2457.82" />
+    <poly id="l50-route-23" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5323.61,2465.58 5323.58,2465.78" />
+    <poly id="l50-route-24" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5328.24,2470.57 5329.26,2471.46" />
+    <poly id="l50-route-25" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5334.36,2475.01 5336.15,2476.11" />
+    <poly id="l50-route-26" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5343.77,2482.78 5373.36,2495.40 5379.63,2497.81 5384.25,2499.54 5388.49,2500.92 5398.86,2503.96 5421.11,2510.83 5498.33,2535.71" />
+    <poly id="l50-route-27" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5507.54,2538.68 5544.76,2550.65" />
+    <poly id="l50-route-28" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5553.76,2553.65 5609.89,2572.44" />
+    <poly id="l50-route-29" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5614.99,2574.15 5617.16,2574.87 5623.67,2577.06" />
+    <poly id="l50-route-30" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5633.18,2576.34 5634.54,2576.08 5637.15,2576.24" />
+    <poly id="l50-route-31" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5646.21,2581.76 5646.25,2581.95" />
+    <poly id="l50-route-32" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5650.56,2584.23 5654.19,2585.33" />
+    <poly id="l50-route-33" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5661.62,2587.57 5718.61,2604.78" />
+    <poly id="l50-route-34" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5725.49,2606.85 5726.90,2607.28" />
+    <poly id="l50-route-35" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5759.49,2617.13 5791.45,2626.77" />
+    <poly id="l50-route-36" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5800.43,2629.42 5825.34,2636.69" />
+    <poly id="l50-route-37" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5833.76,2639.15 5835.62,2639.69" />
+    <poly id="l50-route-38" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5840.66,2641.17 5865.51,2648.44" />
+    <poly id="l50-route-39" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5874.40,2651.05 5902.58,2659.31" />
+    <poly id="l50-route-40" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5914.69,2672.96 5917.22,2676.49 5919.20,2679.36" />
+    <poly id="l50-route-41" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5921.45,2682.52 5921.57,2682.67" />
+    <poly id="l50-route-42" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5927.42,2688.28 5927.61,2688.25" />
+    <poly id="l50-route-43" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5936.96,2694.02 5937.80,2695.23 5938.03,2695.62" />
+    <poly id="l50-route-44" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5937.37,2711.93 5937.23,2712.07" />
+    <poly id="l50-route-45" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5939.54,2717.55 5940.06,2718.07 5940.44,2718.45" />
+    <poly id="l50-route-46" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5944.12,2722.59 5971.70,2757.69" />
+    <poly id="l50-route-47" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5978.53,2766.87 5988.74,2781.36 6010.28,2816.80" />
+    <poly id="l50-route-48" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6013.03,2821.66 6014.73,2824.94" />
+    <poly id="l50-route-49" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6021.46,2839.07 6031.50,2862.23" />
+    <poly id="l50-route-50" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6035.75,2872.70 6047.45,2904.69" />
+    <poly id="l50-route-51" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6050.18,2912.63 6050.37,2913.24" />
+    <poly id="l50-route-52" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6051.76,2918.22 6059.33,2947.21" />
+    <poly id="l50-route-53" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6062.11,2958.55 6066.89,2980.83 6067.42,2984.45" />
+    <poly id="l50-route-54" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6070.56,3006.83 6071.69,3021.73" />
+    <poly id="l50-route-55" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6072.09,3026.78 6072.10,3026.98" />
+    <poly id="l50-route-56" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6077.83,3032.81 6078.72,3033.12 6080.80,3034.52 6082.71,3036.17 6083.19,3036.84" />
+    <poly id="l50-route-57" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6085.99,3044.53 6086.01,3044.73" />
+    <poly id="l50-route-58" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6084.68,3051.53 6084.63,3051.73" />
+    <poly id="l50-route-59" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6084.28,3051.05 6083.16,3052.75 6082.94,3052.98" />
+    <poly id="l50-route-60" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6079.05,3061.56 6079.28,3067.13 6079.31,3068.83" />
+    <poly id="l50-route-61" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6079.08,3075.02 6073.43,3138.45" />
+    <poly id="l50-route-62" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6068.53,3173.98 6068.50,3174.18" />
+    <poly id="l50-route-63" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6067.32,3181.96 6066.76,3185.62" />
+    <poly id="l50-route-64" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6064.62,3198.17 6062.45,3209.46" />
+    <poly id="l50-route-65" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6060.71,3218.71 6059.35,3226.01" />
+    <poly id="l50-route-66" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6058.26,3231.82 6058.22,3232.01" />
+    <poly id="l50-route-67" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6056.97,3237.78 6055.11,3246.08" />
+    <poly id="l50-route-68" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6052.93,3255.15 6048.26,3273.42" />
+    <poly id="l50-route-69" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6045.75,3282.40 6044.00,3288.19" />
+    <poly id="l50-route-70" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6042.80,3292.16 6042.74,3292.35" />
+    <poly id="l50-route-71" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6036.54,3311.60 6023.49,3349.44" />
+    <poly id="l50-route-72" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6019.11,3361.32 6001.96,3405.95" />
+    <poly id="l50-route-73" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5999.82,3411.12 5999.15,3412.62 5995.99,3419.75" />
+    <poly id="l50-route-74" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="5999.37,3427.77 6010.47,3432.97 6010.85,3433.15" />
+    <poly id="l50-route-75" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6015.82,3435.48 6039.28,3446.46 6058.04,3455.59" />
+    <poly id="l50-route-76" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6069.03,3460.90 6113.27,3482.06" />
+    <poly id="l50-route-77" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6138.68,3494.19 6168.51,3508.88" />
+    <poly id="l50-route-78" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6173.23,3511.26 6178.88,3514.15" />
+    <poly id="l50-route-79" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6202.08,3525.64 6235.00,3541.78" />
+    <poly id="l50-route-80" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6249.15,3548.69 6285.42,3566.35" />
+    <poly id="l50-route-81" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6295.04,3571.04 6333.12,3589.59 6346.87,3596.29" />
+    <poly id="l50-route-82" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6349.09,3597.37 6349.27,3597.45" />
+    <poly id="l50-route-83" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6353.75,3594.37 6354.77,3593.52 6357.11,3592.21" />
+    <poly id="l50-route-84" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6367.68,3589.41 6368.40,3589.36 6369.91,3589.41" />
+    <poly id="l50-route-85" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6384.35,3594.43 6384.50,3594.57" />
+    <poly id="l50-route-86" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6394.32,3610.70 6394.67,3613.36 6394.69,3616.66 6394.40,3618.95" />
+    <poly id="l50-route-87" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6396.78,3626.53 6396.96,3626.63" />
+    <poly id="l50-route-88" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6401.06,3629.01 6426.86,3643.91" />
+    <poly id="l50-route-89" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6452.86,3658.90 6500.06,3685.99" />
+    <poly id="l50-route-90" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6508.62,3690.89 6531.88,3704.12" />
+    <poly id="l50-route-91" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6541.46,3709.52 6562.21,3721.13" />
+    <poly id="l50-route-92" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6575.34,3728.48 6624.50,3755.97" />
+    <poly id="l50-route-93" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6637.92,3763.59 6699.29,3799.29 6702.50,3801.16" />
+    <poly id="l50-route-94" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6718.14,3810.25 6719.10,3810.81 6749.91,3828.74" />
+    <poly id="l50-route-95" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6757.73,3833.29 6791.68,3853.05" />
+    <poly id="l50-route-96" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6801.25,3858.52 6848.34,3884.88" />
+    <poly id="l50-route-97" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6856.38,3889.38 6876.22,3900.49" />
+    <poly id="l50-route-98" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="6885.54,3905.77 6970.46,3954.61 6973.18,3956.13" />
+    <poly id="l50-route-99" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="7003.84,3969.54 7008.99,3972.41 7028.48,3983.17" />
+    <poly id="l50-route-100" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="7041.08,3990.17 7097.64,4021.74" />
+    <poly id="l50-route-101" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="7107.42,4027.21 7143.40,4047.41" />
+    <poly id="l50-route-102" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="7153.19,4052.89 7164.93,4059.44 7171.91,4062.84 7179.11,4065.86 7185.08,4067.80" />
+    <poly id="l50-route-103" name="Trajet L50" type="L50 - trajet étudié" color="0,0.85,1,0.9" layer="100" fill="false" lineWidth="5" shape="7204.17,4071.92 7270.73,4086.42" />
+    <poi id="l50-stop-4" name="4. Rue Washington" type="L50 - arrêt étudié" color="1,0.55,0,1" layer="110" icon="pin" lane="-1371159831_0" pos="7.50" friendlyPos="true" width="18" height="18" />
+    <poi id="l50-stop-3" name="3. 112 Bd d'Anfa" type="L50 - arrêt étudié" color="1,0.55,0,1" layer="110" icon="pin" lane="-1371159826_0" pos="18.19" friendlyPos="true" width="18" height="18" />
+    <poi id="l50-stop-1" name="1. Complexe Mohammed V" type="L50 - arrêt étudié" color="1,0.55,0,1" layer="110" icon="pin" lane="-1365663320#1_0" pos="131.93" friendlyPos="true" width="18" height="18" />
+    <poi id="l50-stop-2" name="2. Lycée Ibn Tofail" type="L50 - arrêt étudié" color="1,0.55,0,1" layer="110" icon="pin" lane="1368343180#1_0" pos="8.38" friendlyPos="true" width="18" height="18" />
+</additional>

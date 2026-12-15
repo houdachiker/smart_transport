@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-07T13:41:27.830861+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}\data\typemap\osmNetconvert.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertAerialway.typ.xml"/>
+        <osm-files value="osm_bbox.osm.xml.gz"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+        <ptstop-output value="osm_stops.add.xml"/>
+        <ptline-output value="osm_ptlines.xml"/>
+        <ptline-clean-up value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
+    <ptLine id="14785923" name="L50 Errahma - C. Sidi Belyout" line="L50" type="bus" vClass="bus" completeness="0.26" missingBefore="19" missingAfter="1">
+        <route edges="338743773#0 338743773#1 338743773#3 1445332643#0 1445332643#1 1445332643#2 1445332643#4 1445332643#5 1445332643#6 421566998#1 421566998#2 421566998#3 421566998#4 1316812043#0 1316812043#1 514931787#0 514931787#1 514931787#3 514931787#4 514931787#5 738358879#0 738358879#1 738358879#2 738358879#3 -514302004#1 -1111202193 -1365663320#1 -1365663320#0 -520401691#1 -520401691#0 738343260#0 738343260#1 520401694#0 520401694#1 520401694#2 520401694#4 1365663322 1368230240#0 1368230240#1 1365663323 339183558 1339182206#0 1316247796 1526277859 1316247797 514933199#0 514933199#2 1368343178#0 1368343178#1 1396120987 1368343179 1368343180#0 1368343180#1 1368343181#0 1396120988 1368226769#0 514933198 1525631519 1525631517 1525631518 421566992#0 421566992#2 514934193#0 514934193#2 1452997241 1452997240 1452997239 1452997238 1452997237 1452997236#0 1452997236#1 1347388660 1366709914#1 1319573138#0 -1319573141#1 -1368226512 -1368226514 -1368226516#1 -1368226516#0 -1368226518 -1368226520 -1368226521 -407176690#1 420950758#0 420950758#1 422280736 422280733 -1371159821#2 -1371159821#0 -1371159823 -1371159824 -1371159825 -1371159826 -1371159828#3 -1371159828#1 -1371159829 -1371159830 -1371159831 -421566989#1 -1371159837#0 -1371159836 -1371159835 -1371159834#1 -514488699"/>
+        <busStop id="5079786057" name="Lycée Ziriab"/>
+        <busStop id="-12186575494" name="Complexe Mohammed V"/>
+        <busStop id="12186575491" name="Café De Mexico"/>
+        <busStop id="3843049028" name="Lycée Ibn Tofail"/>
+        <busStop id="-12444472523" name=""/>
+        <busStop id="-10222392806" name="112 Bd d&apos;Anfa"/>
+        <busStop id="-10222392803" name="Rue Washington"/>
+    </ptLine>
+    <ptLine id="14942771" name="L13 Terminus Kasbat Al amine-Sidi Belyout (Bd d&apos;Anfa)" line="L13" type="bus" vClass="bus" completeness="0.26" missingBefore="16" missingAfter="1">
+        <route edges="338743773#0 338743773#1 338743773#3 1445332643#0 1445332643#1 1445332643#2 1445332643#4 1445332643#5 1445332643#6 421566995#0 421566995#1 421566995#2 421566995#4 421566995#5 421377771#0 421377771#1 421377771#2 36358767#0 36358767#1 36358767#2 36358767#3 36358767#4 36358767#5 36358767#6 1328516452#0 1340733195 1525634044 1525712403 -1328516446#1 -1368226507 -1368226508 -1368226509 -1368226510#1 -1368226510#0 -1368226511#1 -1368226511#0 -421567015#0 -1319573139#1 -1319573141#1 -1368226512 -1368226514 -1368226516#1 -1368226516#0 -1368226518 -1368226520 -1368226521 -407176690#1 420950758#0 420950758#1 422280736 422280733 -1371159821#2 -1371159821#0 -1371159823 -1371159824 -1371159825 -1371159826 -1371159828#3 -1371159828#1 -1371159829 -1371159830 -1371159831 -421566989#1 -1371159837#0 -1371159836 -1371159835 -1371159834#1 -514488699"/>
+        <busStop id="5079778947" name="Clinique Romandie"/>
+        <busStop id="1849890123" name="Shell Abdelkrim Elkhattabi"/>
+        <busStop id="-5079740008" name="Lycée Wallada"/>
+        <busStop id="-12444472523" name=""/>
+        <busStop id="-10222392806" name="112 Bd d&apos;Anfa"/>
+        <busStop id="-10222392803" name="Rue Washington"/>
+    </ptLine>
+    <ptLine id="6296908" name="L84 Farah Salam - BD. Houphouët Boigny" line="L84" type="bus" vClass="bus" completeness="0.30" missingBefore="16" missingAfter="3">
+        <route edges="422688399#0 422688399#2 422688399#3 422688399#4 422688399#5 422688399#6 422688399#7 411193094#0 411193094#1 1445694284 1445694283 592399114#0 592399114#1 592399114#2 592399114#3 592399114#4 592399114#5 592399114#6 592399114#7 592399112#0 592399112#1 592399112#2 146668664#0 146668664#1 146668664#2 146668664#3 146668664#4 146668664#5 146668664#6 146668664#7 146668664#8 146668664#9 146668664#10 592399128#0 592399128#1 592399128#2 592399130#0 592399130#1 592399130#2 592399130#3 592399130#4 422688367 421377769 421377771#0 421377771#1 421377771#2 36358767#0 36358767#1 36358767#2 36358767#3 36358767#4 36358767#5 36358767#6 1328516452#0 1340733195 1525634044 1525712403 -1328516446#1 -1368226507 -1368226508 -1368226509 -1368226510#1 -1368226510#0 -1368226511#1 -1368226511#0 -421567015#0 -1319573139#1 -1319573141#1 -1368226512 -1368226514 -1368226516#1 -1368226516#0 -1368226518 -1368226520 -1368226521 -407176690#1 420950758#0 420950758#1 422280736 422280733 -1371159821#2 -1371159821#0 -1371159823 -1371159824 -1371159825 -1371159826 -1371159828#3 -1371159828#1 -1371159829 -1371159830 -1371159831 -421566989#1 -1371159837#0 -1371159836 -1371159835 -1371159834#1 -514488699"/>
+        <busStop id="332057865" name="Groupe Scolaire La Fourmilière"/>
+        <busStop id="5081142967" name="Royal Golf Anfa"/>
+        <busStop id="429316559" name="Clinique Ben Souda"/>
+        <busStop id="1849890123" name="Shell Abdelkrim Elkhattabi"/>
+        <busStop id="-5079740008" name="Lycée Wallada"/>
+        <busStop id="-12444472523" name=""/>
+        <busStop id="-10222392806" name="112 Bd d&apos;Anfa"/>
+        <busStop id="-10222392803" name="Rue Washington"/>
+    </ptLine>
+    <ptLine id="7458098" name="L9E Nassim - BD. Houphouët Boigny" line="L9E" type="bus" vClass="bus" completeness="0.18" missingBefore="25" missingAfter="3">
+        <route edges="338743773#0 338743773#1 338743773#3 1445332643#0 1445332643#1 1445332643#2 1445332643#4 1445332643#5 1445332643#6 421566995#0 421566995#1 421566995#2 421566995#4 421566995#5 421377771#0 421377771#1 421377771#2 36358767#0 36358767#1 36358767#2 36358767#3 36358767#4 36358767#5 36358767#6 1328516452#0 1340733195 1525634044 1525712403 -1328516446#1 -1368226507 -1368226508 -1368226509 -1368226510#1 -1368226510#0 -1368226511#1 -1368226511#0 -421567015#0 -1319573139#1 -1319573141#1 -1368226512 -1368226514 -1368226516#1 -1368226516#0 -1368226518 -1368226520 -1368226521 -407176690#1 420950758#0 420950758#1 422280736 422280733 -1371159821#2 -1371159821#0 -1371159823 -1371159824 -1371159825 -1371159826 -1371159828#3 -1371159828#1 -1371159829 -1371159830 -1371159831 -421566989#1 -1371159837#0 -1371159836 -1371159835 -1371159834#1 -514488699"/>
+        <busStop id="5079786057" name="Lycée Ziriab"/>
+        <busStop id="5079778947" name="Clinique Romandie"/>
+        <busStop id="-5079740008" name="Lycée Wallada"/>
+        <busStop id="-12444472523" name=""/>
+        <busStop id="-10222392806" name="112 Bd d&apos;Anfa"/>
+        <busStop id="-10222392803" name="Rue Washington"/>
+    </ptLine>
+    <ptLine id="8275661" name="Tram 2: Aïn Diab &gt; Sidi Bernoussi" line="T2" type="tram" vClass="tram" color="255,219,47" completeness="0.06" missingAfter="31">
+        <busStop id="2508393233" name="Ain Diab Plage"/>
+        <busStop id="2235605681" name="Littoral"/>
+    </ptLine>
+    <ptLine id="9518676" name="Tram 2: Sidi Bernoussi &gt; Aïn Diab" line="T2" type="tram" vClass="tram" color="255,219,47" completeness="0.39" missingBefore="20">
+        <busStop id="4244309717" name="Derb Ghalef درب غلف"/>
+        <busStop id="2238635742" name="Riviera"/>
+        <busStop id="2235605816" name="Ghandi"/>
+        <busStop id="2238613690" name="Beauséjour"/>
+        <busStop id="3484336121" name="Anfa Clubs"/>
+        <busStop id="3484336159" name="Anfa Park"/>
+        <busStop id="3484336170" name="Place Financière"/>
+        <busStop id="3484336100" name="Abdellah Ben Cherif"/>
+        <busStop id="2235605477" name="Cité de l&apos;Air"/>
+        <busStop id="2235605418" name="Sidi Abderrahmane"/>
+        <busStop id="2235605660" name="Hay Hassani"/>
+        <busStop id="2235605581" name="Littoral"/>
+        <busStop id="2235605828" name="Ain Diab Plage"/>
+    </ptLine>
+</ptLines>

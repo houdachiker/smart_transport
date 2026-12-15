@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-07T15:23:22.965660+00:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\HP\casabus_pfa\simulation\scenario_base\osm.net.xml.gz"/>
+        <route-files value="C:\Users\HP\casabus_pfa\simulation\data\cars_x2.0_seed1.xml,C:\Users\HP\casabus_pfa\simulation\scenario_base\osm_pt.rou.xml"/>
+        <additional-files value="C:\Users\HP\casabus_pfa\simulation\scenario_base\osm.poly.xml.gz,C:\Users\HP\casabus_pfa\simulation\scenario_base\osm_stops.add.xml,C:\Users\HP\casabus_pfa\simulation\scenario_base\output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\HP\casabus_pfa\simulation\scenario_base\tripinfos.xml"/>
+        <stop-output value="C:\Users\HP\casabus_pfa\simulation\data\stops_S1_seed1.xml"/>
+        <statistic-output value="C:\Users\HP\casabus_pfa\simulation\scenario_base\stats.xml"/>
+    </output>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport value="-1"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <no-warnings value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="51026"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="C:\Users\HP\casabus_pfa\simulation\scenario_base\osm.view.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="1445332643#0_0" pos="14.99" parking="0" started="43.00" ended="82.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="-1365663320#1_0" pos="139.43" parking="0" started="169.00" ended="202.00" delay="0.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="175.00" ended="216.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.0" type="pt_bus" lane="422688399#2_0" pos="14.97" parking="0" started="217.00" ended="257.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="1365663323_0" pos="15.63" parking="0" started="273.00" ended="293.00" delay="13.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="36358767#2_0" pos="25.13" parking="0" started="326.00" ended="346.00" delay="1.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="1368343180#1_0" pos="15.85" parking="0" started="330.00" ended="350.00" delay="1.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="-1368226509_0" pos="45.44" parking="0" started="400.00" ended="427.00" delay="0.00" busStop="-5079740008" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.0" type="pt_bus" lane="1445332643#0_0" pos="15.00" parking="0" started="411.00" ended="451.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="-1368226512_0" pos="25.77" parking="0" started="451.00" ended="471.00" delay="24.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.0" type="pt_bus" lane="1445332643#2_0" pos="133.05" parking="0" started="475.00" ended="506.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="-1368226512_0" pos="25.77" parking="0" started="479.00" ended="506.00" delay="0.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="23.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="-1371159826_0" pos="25.68" parking="0" started="529.00" ended="549.00" delay="13.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.0" type="pt_bus" lane="-1371159831_0" pos="14.98" parking="0" started="593.00" ended="613.00" delay="0.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="-1371159826_0" pos="25.69" parking="0" started="607.00" ended="627.00" delay="32.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="1445332643#0_0" pos="14.99" parking="0" started="642.00" ended="682.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.0" type="pt_bus" lane="-1371159831_0" pos="14.99" parking="0" started="676.00" ended="696.00" delay="22.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.1" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="773.00" ended="816.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="-1365663320#1_0" pos="139.40" parking="0" started="812.00" ended="832.00" delay="30.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.1" type="pt_bus" lane="422688399#2_0" pos="15.00" parking="0" started="817.00" ended="857.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="1365663323_0" pos="15.67" parking="0" started="882.00" ended="902.00" delay="22.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.1" type="pt_bus" lane="36358767#2_0" pos="25.13" parking="0" started="914.00" ended="945.00" delay="0.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="1368343180#1_0" pos="15.86" parking="0" started="953.00" ended="973.00" delay="24.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.1" type="pt_bus" lane="1445332643#0_0" pos="15.00" parking="0" started="1011.00" ended="1051.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="-1368226512_0" pos="25.77" parking="0" started="1036.00" ended="1056.00" delay="9.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.1" type="pt_bus" lane="1445332643#2_0" pos="133.06" parking="0" started="1076.00" ended="1106.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="-1371159826_0" pos="25.68" parking="0" started="1114.00" ended="1136.00" delay="0.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.1" type="pt_bus" lane="-1371159831_0" pos="14.99" parking="0" started="1182.00" ended="1213.00" delay="0.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="1445332643#0_0" pos="14.99" parking="0" started="1243.00" ended="1282.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="-1365663320#1_0" pos="139.43" parking="0" started="1385.00" ended="1405.00" delay="3.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.2" type="pt_bus" lane="1445332643#2_0" pos="133.06" parking="0" started="1374.00" ended="1416.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.2" type="pt_bus" lane="422688399#2_0" pos="14.99" parking="0" started="1419.00" ended="1457.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="1365663323_0" pos="15.64" parking="0" started="1455.00" ended="1480.00" delay="0.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.2" type="pt_bus" lane="36358767#2_0" pos="25.14" parking="0" started="1512.00" ended="1545.00" delay="0.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="1368343180#1_0" pos="15.87" parking="0" started="1568.00" ended="1588.00" delay="39.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.2" type="pt_bus" lane="1445332643#0_0" pos="15.00" parking="0" started="1610.00" ended="1651.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.2" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="1677.00" ended="1706.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="-1368226512_0" pos="25.75" parking="0" started="1709.00" ended="1729.00" delay="82.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="-1371159826_0" pos="25.68" parking="0" started="1810.00" ended="1830.00" delay="94.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.2" type="pt_bus" lane="-1371159831_0" pos="14.99" parking="0" started="1861.00" ended="1881.00" delay="68.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="1445332643#0_0" pos="14.97" parking="0" started="1843.00" ended="1882.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="-1365663320#1_0" pos="139.43" parking="0" started="1982.00" ended="2002.00" delay="0.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.3" type="pt_bus" lane="1445332643#2_0" pos="133.07" parking="0" started="1974.00" ended="2016.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.3" type="pt_bus" lane="422688399#2_0" pos="14.97" parking="0" started="2018.00" ended="2057.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="1365663323_0" pos="15.66" parking="0" started="2062.00" ended="2082.00" delay="2.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.3" type="pt_bus" lane="36358767#2_0" pos="25.14" parking="0" started="2087.00" ended="2145.00" delay="0.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="1368343180#1_0" pos="15.86" parking="0" started="2207.00" ended="2227.00" delay="78.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.3" type="pt_bus" lane="1445332643#0_0" pos="14.99" parking="0" started="2212.00" ended="2251.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.3" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="2276.00" ended="2306.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="-1368226512_0" pos="25.77" parking="0" started="2332.00" ended="2352.00" delay="105.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="-1371159826_0" pos="25.68" parking="0" started="2411.00" ended="2431.00" delay="95.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="1445332643#0_0" pos="15.00" parking="0" started="2444.00" ended="2482.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.3" type="pt_bus" lane="-1371159831_0" pos="14.99" parking="0" started="2475.00" ended="2495.00" delay="82.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.4" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="2573.00" ended="2616.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="-1365663320#1_0" pos="139.41" parking="0" started="2616.00" ended="2636.00" delay="34.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.4" type="pt_bus" lane="422688399#2_0" pos="14.99" parking="0" started="2617.00" ended="2657.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="1365663323_0" pos="15.65" parking="0" started="2685.00" ended="2705.00" delay="25.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.4" type="pt_bus" lane="36358767#2_0" pos="25.13" parking="0" started="2730.00" ended="2750.00" delay="5.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="1368343180#1_0" pos="15.87" parking="0" started="2756.00" ended="2776.00" delay="27.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.4" type="pt_bus" lane="1445332643#0_0" pos="14.97" parking="0" started="2811.00" ended="2851.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.4" type="pt_bus" lane="1445332643#2_0" pos="133.09" parking="0" started="2875.00" ended="2906.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="-1368226512_0" pos="25.74" parking="0" started="2889.00" ended="2909.00" delay="62.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="-1371159826_0" pos="25.68" parking="0" started="2967.00" ended="2987.00" delay="51.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.4" type="pt_bus" lane="-1371159831_0" pos="14.96" parking="0" started="3034.00" ended="3054.00" delay="41.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="1445332643#0_0" pos="14.99" parking="0" started="3043.00" ended="3082.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.5" type="pt_bus" lane="1445332643#2_0" pos="133.08" parking="0" started="3174.00" ended="3216.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="-1365663320#1_0" pos="139.39" parking="0" started="3210.00" ended="3230.00" delay="28.00" busStop="-12186575494" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L84:0.5" type="pt_bus" lane="422688399#2_0" pos="14.97" parking="0" started="3217.00" ended="3257.00" delay="0.00" busStop="332057865" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="1365663323_0" pos="15.67" parking="0" started="3280.00" ended="3300.00" delay="20.00" busStop="12186575491" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L13:0.5" type="pt_bus" lane="36358767#2_0" pos="25.13" parking="0" started="3308.00" ended="3345.00" delay="0.00" busStop="1849890123" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="1368343180#1_0" pos="15.87" parking="0" started="3348.00" ended="3368.00" delay="19.00" busStop="3843049028" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.5" type="pt_bus" lane="1445332643#0_0" pos="14.97" parking="0" started="3412.00" ended="3451.00" delay="0.00" busStop="5079786057" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L9E:0.5" type="pt_bus" lane="1445332643#2_0" pos="133.09" parking="0" started="3477.00" ended="3506.00" delay="0.00" busStop="5079778947" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="-1368226512_0" pos="25.76" parking="0" started="3490.00" ended="3510.00" delay="63.00" busStop="-12444472523" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="-1371159826_0" pos="25.69" parking="0" started="3582.00" ended="3602.00" delay="66.00" busStop="-10222392806" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_L50:0.5" type="pt_bus" lane="-1371159831_0" pos="14.99" parking="0" started="3652.00" ended="3672.00" delay="59.00" busStop="-10222392803" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+</stops>

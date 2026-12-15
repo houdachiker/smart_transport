@@ -1,0 +1,5 @@
+stop_seq,stop_id,stop_name,lat,lon,dist_on_line_m,n_points
+1,-12186575494,Complexe Mohammed V,33.581334,-7.645795,1423.9,291
+2,3843049028,Lycée Ibn Tofail,33.58492,-7.639483,2189.7,301
+3,-10222392806,112 Bd d'Anfa,33.592136,-7.633529,3383.3,293
+4,-10222392803,Rue Washington,33.593508,-7.63058,3696.5,353

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-07T13:41:27.829542+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}\data\typemap\osmNetconvert.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertAerialway.typ.xml"/>
+        <osm-files value="osm_bbox.osm.xml.gz"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+        <ptstop-output value="osm_stops.add.xml"/>
+        <ptline-output value="osm_ptlines.xml"/>
+        <ptline-clean-up value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-10222392803" name="Rue Washington" lane="-1371159831_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="L50 L13 L84 L9E"/>
+    <busStop id="-10222392806" name="112 Bd d&apos;Anfa" lane="-1371159826_0" startPos="10.69" endPos="25.69" friendlyPos="true" lines="L50 L13 L84 L9E"/>
+    <busStop id="-12186575494" name="Complexe Mohammed V" lane="-1365663320#1_0" startPos="124.43" endPos="139.43" friendlyPos="true" lines="L50"/>
+    <busStop id="-12444472523" lane="-1368226512_0" startPos="25.77" endPos="25.77" friendlyPos="true" lines="L50 L13 L84 L9E">
+        <access lane="1328798848#1_0" pos="12.40" length="17.63" friendlyPos="1"/>
+        <access lane="1344381726#7_0" pos="13.09" length="11.19" friendlyPos="1"/>
+        <access lane="1452997219_0" pos="5.30" length="30.87" friendlyPos="1"/>
+        <access lane="1452997221_0" pos="9.22" length="31.41" friendlyPos="1"/>
+        <access lane="1524213050_0" pos="6.03" length="0.00" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-5079740008" name="Lycée Wallada" lane="-1368226509_0" startPos="30.44" endPos="45.44" friendlyPos="true" lines="L13 L84 L9E">
+        <access lane="1328553922#0_0" pos="9.46" length="2.23" friendlyPos="1"/>
+        <access lane="1342663327_0" pos="74.88" length="19.94" friendlyPos="1"/>
+        <access lane="1347439886_0" pos="0.00" length="21.79" friendlyPos="1"/>
+        <access lane="1421444749_0" pos="0.33" length="26.45" friendlyPos="1"/>
+        <access lane="174297880#0_0" pos="0.00" length="27.29" friendlyPos="1"/>
+    </busStop>
+    <busStop id="12186575491" name="Café De Mexico" lane="1365663323_0" startPos="0.67" endPos="15.67" friendlyPos="true" lines="L50"/>
+    <busStop id="1849890123" name="Shell Abdelkrim Elkhattabi" lane="36358767#2_0" startPos="10.14" endPos="25.14" friendlyPos="true" lines="L13 L84"/>
+    <trainStop id="2235605418" name="Sidi Abderrahmane" lane="243430555#0_0" startPos="5700.28" endPos="5725.28" friendlyPos="true"/>
+    <trainStop id="2235605477" name="Cité de l&apos;Air" lane="243430555#0_0" startPos="5050.86" endPos="5075.86" friendlyPos="true"/>
+    <trainStop id="2235605581" name="Littoral" lane="243430555#6_0" startPos="54.65" endPos="79.65" friendlyPos="true">
+        <access lane="-38770535#6_0" pos="0.00" length="29.83" friendlyPos="1"/>
+        <access lane="243409864#0_0" pos="67.26" length="19.94" friendlyPos="1"/>
+        <access lane="38770535#6_0" pos="46.93" length="29.34" friendlyPos="1"/>
+        <access lane="637294794#14_0" pos="26.18" length="23.90" friendlyPos="1"/>
+        <access lane="637294794#15_0" pos="0.00" length="22.63" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="2235605660" name="Hay Hassani" lane="243430555#0_0" startPos="6311.96" endPos="6336.96" friendlyPos="true">
+        <access lane="1452639366#0_0" pos="0.00" length="148.57" friendlyPos="1"/>
+        <access lane="1452639366#1_0" pos="0.00" length="149.35" friendlyPos="1"/>
+        <access lane="174128190#0_0" pos="0.00" length="153.15" friendlyPos="1"/>
+        <access lane="422688399#0_0" pos="0.00" length="125.08" friendlyPos="1"/>
+        <access lane="579002193#0_0" pos="337.91" length="156.91" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="2235605681" name="Littoral" lane="1110894767#12_0" startPos="21.60" endPos="46.60" friendlyPos="true">
+        <access lane="-38770535#6_0" pos="0.00" length="23.76" friendlyPos="1"/>
+        <access lane="243409864#0_0" pos="67.18" length="26.10" friendlyPos="1"/>
+        <access lane="38770535#6_0" pos="46.93" length="23.19" friendlyPos="1"/>
+        <access lane="637294794#14_0" pos="26.18" length="18.98" friendlyPos="1"/>
+        <access lane="637294794#15_0" pos="0.00" length="17.11" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="2235605816" name="Ghandi" lane="243430555#0_0" startPos="1749.08" endPos="1774.08" friendlyPos="true"/>
+    <trainStop id="2235605828" name="Ain Diab Plage" lane="243430555#16_0" startPos="28.14" endPos="53.14" friendlyPos="true">
+        <access lane="1486544165#0_0" pos="0.20" length="61.67" friendlyPos="1"/>
+        <access lane="1486544165#1_0" pos="0.20" length="61.27" friendlyPos="1"/>
+        <access lane="1486544165#2_0" pos="0.00" length="61.38" friendlyPos="1"/>
+        <access lane="174297760#5_0" pos="38.19" length="18.02" friendlyPos="1"/>
+        <access lane="435112337#2_0" pos="40.70" length="21.08" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="2238613690" name="Beauséjour" lane="243430555#0_0" startPos="2330.17" endPos="2355.17" friendlyPos="true"/>
+    <trainStop id="2238635742" name="Riviera" lane="243430555#0_0" startPos="904.82" endPos="929.82" friendlyPos="true"/>
+    <trainStop id="2508393233" name="Ain Diab Plage" lane="1110894767#2_0" startPos="23.69" endPos="48.69" friendlyPos="true">
+        <access lane="1486544165#0_0" pos="0.20" length="59.55" friendlyPos="1"/>
+        <access lane="1486544165#1_0" pos="0.20" length="58.49" friendlyPos="1"/>
+        <access lane="1486544165#2_0" pos="0.20" length="58.12" friendlyPos="1"/>
+        <access lane="174297760#5_0" pos="36.29" length="11.89" friendlyPos="1"/>
+        <access lane="435112337#2_0" pos="42.63" length="27.17" friendlyPos="1"/>
+    </trainStop>
+    <busStop id="332057865" name="Groupe Scolaire La Fourmilière" lane="422688399#2_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="L84"/>
+    <trainStop id="3484336100" name="Abdellah Ben Cherif" lane="243430555#0_0" startPos="4606.11" endPos="4631.11" friendlyPos="true"/>
+    <trainStop id="3484336121" name="Anfa Clubs" lane="243430555#0_0" startPos="3071.23" endPos="3096.23" friendlyPos="true"/>
+    <trainStop id="3484336159" name="Anfa Park" lane="243430555#0_0" startPos="3676.23" endPos="3701.23" friendlyPos="true"/>
+    <trainStop id="3484336170" name="Place Financière" lane="243430555#0_0" startPos="4155.88" endPos="4180.88" friendlyPos="true"/>
+    <busStop id="3843049028" name="Lycée Ibn Tofail" lane="1368343180#1_0" startPos="0.88" endPos="15.88" friendlyPos="true" lines="L50"/>
+    <trainStop id="4244309717" name="Derb Ghalef درب غلف" lane="243430555#0_0" startPos="457.62" endPos="482.62" friendlyPos="true"/>
+    <busStop id="429316559" name="Clinique Ben Souda" lane="146668664#9_0" startPos="77.90" endPos="92.90" friendlyPos="true" lines="L84"/>
+    <busStop id="5079778947" name="Clinique Romandie" lane="1445332643#2_0" startPos="118.09" endPos="133.09" friendlyPos="true" lines="L13 L9E"/>
+    <busStop id="5079786057" name="Lycée Ziriab" lane="1445332643#0_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="L50 L9E"/>
+    <busStop id="5081142967" name="Royal Golf Anfa" lane="592399112#2_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="L84"/>
+</additional>

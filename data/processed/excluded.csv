@@ -1,0 +1,2 @@
+scenario,seed,passages,bus_complets,bus_gps,raison
+S1,7,11,2,6,simulation incomplete (11 passages au lieu de 24)

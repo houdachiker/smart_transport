@@ -1,0 +1,8 @@
+Warning: At actuated tlLogic 'GS_cluster_12271444848_12700680343_2126803265_5671132451_#1more', actuated phase 6 has no controlling detector.
+Warning: At actuated tlLogic 'GS_cluster_12271444848_12700680343_2126803265_5671132451_#1more', linkIndex 2,3,4,13,14,15,19,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'GS_cluster_1771139510_474996239', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12294725885_12328902778_12410062519_12410062521_#4more', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12294725885_12328902778_12410062519_12410062521_#4more', linkIndex 9,10,11,12,20,21,22,23 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12708747420_12708747422_12708747424_13260727288_#3more', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12708747420_12708747422_12708747424_13260727288_#3more', linkIndex 4,5,6,15,16,17,18,19,20,21,22,23,24,25 has no controlling detector.
+Warning: busStop '-12444472523' on lane '-1368226512_0' is too short for vehicle '0_bus_L50:0'.

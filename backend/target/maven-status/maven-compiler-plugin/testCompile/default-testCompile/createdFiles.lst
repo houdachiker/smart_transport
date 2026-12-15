@@ -1,0 +1,4 @@
+com\smarttransport\service\GeoDistanceServiceTest.class
+com\smarttransport\SmartTransportApplicationTests.class
+com\smarttransport\controller\AuthControllerIntegrationTest.class
+com\smarttransport\service\SimulatedTrafficProviderTest.class

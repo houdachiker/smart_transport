@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smart_transport_db
+    environment:
+      POSTGRES_DB: smart_transport
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smart_transport"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: smart_transport_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/smart_transport
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=change-me
+      - SIMULATION_ENABLED=true
+      - SIMULATION_INTERVAL_MS=${SIMULATION_INTERVAL_MS:-5000}
+      - SIMULATION_DATASET_SCENARIO=${SIMULATION_DATASET_SCENARIO:-S2}
+      - SIMULATION_DATASET_SEED=${SIMULATION_DATASET_SEED:-1}
+      - SIMULATION_DATASET_SPEED=${SIMULATION_DATASET_SPEED:-10}
+      - NOTIFICATIONS_INTERVAL_MS=${NOTIFICATIONS_INTERVAL_MS:-10000}
+      - OPERATIONS_INTERVAL_MS=${OPERATIONS_INTERVAL_MS:-60000}
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-to-at-least-32-characters}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: smart_transport_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

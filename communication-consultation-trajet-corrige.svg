@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title description">
+  <title id="title">Diagramme de communication — consulter l’ETA d’un bus</title>
+  <desc id="description">Diagramme UML simple : le voyageur consulte l’ETA, le contrôleur appelle le service, qui utilise les dépôts réseau et les services de trafic et de distance.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#222"/>
+    </marker>
+    <marker id="returnArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#555"/>
+    </marker>
+    <style>
+      .title { font: 700 22px Arial, sans-serif; fill: #111827; }
+      .name { font: 15px Arial, sans-serif; fill: #111827; }
+      .type { font: 11px Arial, sans-serif; fill: #4b5563; }
+      .message { font: 13px Arial, sans-serif; fill: #111827; }
+      .number { font-weight: 700; }
+      .call { fill: none; stroke: #222; stroke-width: 1.7; marker-end: url(#arrow); }
+      .reply { fill: none; stroke: #555; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#returnArrow); }
+      .box { fill: #e8f4e8; stroke: #78a878; stroke-width: 1.3; rx: 5; }
+      .label { fill: #fff; fill-opacity: .94; }
+    </style>
+  </defs>
+  <rect width="1000" height="800" fill="#fff"/>
+  <text x="500" y="36" class="title" text-anchor="middle">Diagramme de communication — consulter l’ETA</text>
+
+  <!-- Acteur -->
+  <g>
+    <circle cx="500" cy="83" r="13" fill="#fff" stroke="#333" stroke-width="1.5"/>
+    <path d="M500 96 V128 M482 108 H518 M500 128 L483 148 M500 128 L517 148" fill="none" stroke="#333" stroke-width="1.5"/>
+    <text x="500" y="174" class="name" text-anchor="middle">:Voyageur</text>
+  </g>
+
+  <!-- Objets -->
+  <rect x="400" y="190" width="200" height="66" class="box"/>
+  <text x="500" y="216" class="name" text-anchor="middle">:EspaceVoyageur</text>
+  <text x="500" y="238" class="type" text-anchor="middle">&lt;&lt;boundary&gt;&gt;</text>
+
+  <rect x="400" y="320" width="200" height="66" class="box"/>
+  <text x="500" y="346" class="name" text-anchor="middle">:EtaController</text>
+  <text x="500" y="368" class="type" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+
+  <rect x="400" y="450" width="200" height="66" class="box"/>
+  <text x="500" y="476" class="name" text-anchor="middle">:EtaService</text>
+  <text x="500" y="498" class="type" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+
+  <rect x="70" y="630" width="230" height="68" class="box"/>
+  <text x="185" y="657" class="name" text-anchor="middle">:Dépôts réseau</text>
+  <text x="185" y="679" class="type" text-anchor="middle">&lt;&lt;repository&gt;&gt;</text>
+
+  <rect x="385" y="630" width="230" height="68" class="box"/>
+  <text x="500" y="657" class="name" text-anchor="middle">:TrafficProvider</text>
+  <text x="500" y="679" class="type" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+
+  <rect x="700" y="630" width="230" height="68" class="box"/>
+  <text x="815" y="657" class="name" text-anchor="middle">:GeoDistanceService</text>
+  <text x="815" y="679" class="type" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+
+  <!-- Appels -->
+  <path d="M488 151 C430 161 405 170 420 187" class="call"/>
+  <rect x="265" y="125" width="192" height="23" class="label"/>
+  <text x="361" y="142" class="message" text-anchor="middle"><tspan class="number">1 :</tspan> consulterETA()</text>
+
+  <path d="M485 256 V317" class="call"/>
+  <rect x="510" y="273" width="270" height="25" class="label"/>
+  <text x="515" y="291" class="message"><tspan class="number">1.1 :</tspan> GET /api/eta?ligneId&amp;stationId</text>
+
+  <path d="M485 386 V447" class="call"/>
+  <rect x="510" y="403" width="210" height="25" class="label"/>
+  <text x="515" y="421" class="message"><tspan class="number">1.1.1 :</tspan> getEtas(...)</text>
+
+  <path d="M458 516 C390 550 292 579 222 627" class="call"/>
+  <rect x="95" y="548" width="220" height="25" class="label"/>
+  <text x="102" y="566" class="message"><tspan class="number">1.1.1.1 :</tspan> lire données réseau</text>
+
+  <path d="M500 516 V627" class="call"/>
+  <rect x="405" y="546" width="190" height="25" class="label"/>
+  <text x="412" y="564" class="message"><tspan class="number">1.1.1.2 :</tspan> lire le trafic</text>
+
+  <path d="M542 516 C610 550 708 579 778 627" class="call"/>
+  <rect x="690" y="548" width="220" height="25" class="label"/>
+  <text x="697" y="566" class="message"><tspan class="number">1.1.1.3 :</tspan> distance restante</text>
+
+  <!-- Réponses -->
+  <path d="M515 447 V389" class="reply"/>
+  <rect x="530" y="430" width="186" height="22" class="label"/>
+  <text x="537" y="446" class="message"><tspan class="number">1.1.2 :</tspan> ETA calculée</text>
+
+  <path d="M515 317 V259" class="reply"/>
+  <rect x="530" y="300" width="140" height="22" class="label"/>
+  <text x="537" y="316" class="message"><tspan class="number">1.2 :</tspan> HTTP 200</text>
+
+  <path d="M420 190 C395 169 435 157 488 151" class="reply"/>
+  <rect x="548" y="125" width="240" height="22" class="label"/>
+  <text x="555" y="141" class="message"><tspan class="number">1.3 :</tspan> afficher ETA et disponibilité</text>
+
+  <text x="40" y="755" class="type">Trait plein : appel · Pointillés : réponse · 1.1.1 : sous-message de 1.1</text>
+</svg>

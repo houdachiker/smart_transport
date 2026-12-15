@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1490" viewBox="0 0 1500 1490" role="img" aria-labelledby="title description">
+  <title id="title">Diagramme de séquence compact — suivi de trajet CasaBus</title>
+  <desc id="description">Diagramme de séquence UML compact avec acteur, symboles boundary, control, entity et fragments par, alt, opt, loop.</desc>
+  <defs>
+    <marker id="callArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="returnArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="asyncArrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M1 1 L9 5.5 L1 10" fill="none" stroke="#2563eb" stroke-width="1.7"/>
+    </marker>
+    <style>
+      .title { font: 800 23px Arial, sans-serif; fill: #10213d; }
+      .sub { font: 12px Arial, sans-serif; fill: #64748b; }
+      .head { font: 700 11px Arial, sans-serif; fill: #10213d; }
+      .stereo { font: 9.5px Arial, sans-serif; fill: #64748b; }
+      .msg { font: 11px Arial, sans-serif; fill: #1e293b; }
+      .small { font: 10px Arial, sans-serif; fill: #334155; }
+      .guard { font: italic 10.5px Arial, sans-serif; fill: #334155; }
+      .frameTitle { font: 700 10.5px Arial, sans-serif; fill: #10213d; }
+      .life { stroke: #94a3b8; stroke-width: 1.1; stroke-dasharray: 5 5; }
+      .call { stroke: #334155; stroke-width: 1.45; marker-end: url(#callArrow); }
+      .ret { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 5 4; marker-end: url(#returnArrow); }
+      .async { stroke: #2563eb; stroke-width: 1.7; marker-end: url(#asyncArrow); }
+      .activation { fill: #dbeafe; stroke: #3b82f6; stroke-width: .8; }
+      .frame { fill: none; stroke: #475569; stroke-width: 1.2; }
+      .sep { stroke: #94a3b8; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="1490" fill="#f3f6fb"/>
+  <text x="30" y="35" class="title">Diagramme de séquence — suivi du trajet</text>
+  <text x="30" y="57" class="sub">Symboles : boundary = interface · control = contrôleur/service · entity = données</text>
+
+  <g>
+    <circle cx="70" cy="106" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <circle cx="70" cy="103" r="3" fill="#2563eb"/>
+    <path d="M64 115 Q70 108 76 115 M70 115 V127 M63 121 H77 M70 127 L65 133 M70 127 L75 133" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="70" y="151" class="head" text-anchor="middle">Voyageur</text>
+  </g>
+
+  <g>
+    <rect x="205" y="78" width="170" height="82" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+    <circle cx="290" cy="98" r="7" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+    <path d="M271 91 V105 M271 98 H283" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="290" y="127" class="head" text-anchor="middle">EspaceVoyageur</text>
+    <text x="290" y="144" class="stereo" text-anchor="middle">&lt;&lt;boundary&gt;&gt;</text>
+  </g>
+  <g>
+    <rect x="425" y="78" width="170" height="82" rx="7" fill="#ede9fe" stroke="#7c3aed"/>
+    <circle cx="510" cy="98" r="7" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+    <path d="M505 94 A6 6 0 1 1 505 102 M505 102 L505 98 M505 102 L509 101" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="510" y="127" class="head" text-anchor="middle">Spring Security</text>
+    <text x="510" y="144" class="stereo" text-anchor="middle">&lt;&lt;control / JWT&gt;&gt;</text>
+  </g>
+  <g>
+    <rect x="645" y="78" width="170" height="82" rx="7" fill="#ede9fe" stroke="#7c3aed"/>
+    <circle cx="730" cy="98" r="7" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+    <path d="M725 94 A6 6 0 1 1 725 102 M725 102 L725 98 M725 102 L729 101" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="730" y="126" class="head" text-anchor="middle">Contrôleurs REST</text>
+    <text x="730" y="141" class="stereo" text-anchor="middle">Eta · Realtime · Tracking</text>
+    <text x="730" y="153" class="stereo" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+  </g>
+  <g>
+    <rect x="865" y="78" width="170" height="82" rx="7" fill="#fef3c7" stroke="#d97706"/>
+    <circle cx="950" cy="98" r="7" fill="none" stroke="#d97706" stroke-width="1.4"/>
+    <path d="M945 94 A6 6 0 1 1 945 102 M945 102 L945 98 M945 102 L949 101" fill="none" stroke="#d97706" stroke-width="1.2"/>
+    <text x="950" y="126" class="head" text-anchor="middle">Services métier</text>
+    <text x="950" y="141" class="stereo" text-anchor="middle">Eta · Realtime · Tracking</text>
+    <text x="950" y="153" class="stereo" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+  </g>
+  <g>
+    <rect x="1085" y="78" width="170" height="82" rx="7" fill="#ecfdf5" stroke="#059669"/>
+    <circle cx="1170" cy="98" r="7" fill="none" stroke="#059669" stroke-width="1.4"/>
+    <path d="M1159 108 H1181" stroke="#059669" stroke-width="1.4"/>
+    <text x="1170" y="127" class="head" text-anchor="middle">Repositories JPA</text>
+    <text x="1170" y="144" class="stereo" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  </g>
+  <g>
+    <rect x="1305" y="78" width="170" height="82" rx="7" fill="#fef3c7" stroke="#d97706"/>
+    <circle cx="1390" cy="98" r="7" fill="none" stroke="#d97706" stroke-width="1.4"/>
+    <path d="M1385 94 A6 6 0 1 1 1385 102 M1385 102 L1385 98 M1385 102 L1389 101" fill="none" stroke="#d97706" stroke-width="1.2"/>
+    <text x="1390" y="126" class="head" text-anchor="middle">Scheduler / STOMP</text>
+    <text x="1390" y="141" class="stereo" text-anchor="middle">PassengerNotificationScheduler</text>
+    <text x="1390" y="153" class="stereo" text-anchor="middle">&lt;&lt;control&gt;&gt;</text>
+  </g>
+
+  <g>
+    <path d="M70 160 V1450" class="life"/>
+    <path d="M290 160 V1450" class="life"/>
+    <path d="M510 160 V1450" class="life"/>
+    <path d="M730 160 V1450" class="life"/>
+    <path d="M950 160 V1450" class="life"/>
+    <path d="M1170 160 V1450" class="life"/>
+    <path d="M1390 160 V1450" class="life"/>
+  </g>
+
+  <path d="M70 185 H280" class="call"/>
+  <text x="175" y="178" class="msg" text-anchor="middle">1. Choisir ligne / arrêt</text>
+  <rect x="286" y="193" width="8" height="1195" class="activation"/>
+
+  <rect x="275" y="210" width="1190" height="500" class="frame"/>
+  <rect x="275" y="210" width="50" height="23" fill="#e2e8f0" stroke="#475569"/>
+  <text x="300" y="226" class="frameTitle" text-anchor="middle">par</text>
+  <text x="337" y="226" class="guard">ETA (10 s) et positions/remplissage (5 s), appels distincts</text>
+  <path d="M275 455 H1465" class="sep"/>
+
+  <text x="290" y="250" class="guard">A. Prochain bus et ETA</text>
+  <path d="M290 275 H500" class="call"/>
+  <text x="395" y="267" class="msg" text-anchor="middle">2. GET /api/eta + JWT</text>
+  <path d="M510 294 h24 v17 h-24" class="call"/>
+  <text x="540" y="298" class="small">Valider JWT</text>
+  <path d="M510 325 H720" class="call"/>
+  <text x="615" y="317" class="small" text-anchor="middle">requête authentifiée</text>
+  <path d="M730 355 H940" class="call"/>
+  <text x="835" y="347" class="small" text-anchor="middle">3. EtaController → EtaService</text>
+  <path d="M950 385 H1160" class="call"/>
+  <text x="1055" y="377" class="small" text-anchor="middle">4. Lire ligne, station, route, bus</text>
+  <path d="M1170 415 H960" class="ret"/>
+  <text x="1065" y="407" class="small" text-anchor="middle">positions, vitesse, état complet</text>
+  <path d="M950 435 h24 v15 h-24" class="call"/>
+  <text x="980" y="438" class="small">5. Calculer ETA</text>
+  <path d="M730 440 H300" class="ret"/>
+  <text x="515" y="432" class="small" text-anchor="middle">6. HTTP 200 · liste ETA / bus</text>
+
+  <text x="290" y="480" class="guard">B. Positions et remplissage du bus</text>
+  <path d="M290 505 H500" class="call"/>
+  <text x="395" y="497" class="small" text-anchor="middle">7. GET /api/bus/positions</text>
+  <path d="M510 535 H720" class="call"/>
+  <text x="615" y="527" class="small" text-anchor="middle">route publique · token joint si présent</text>
+  <path d="M730 565 H940" class="call"/>
+  <text x="835" y="557" class="small" text-anchor="middle">RealtimeController → RealtimeService</text>
+  <path d="M950 595 H1160" class="call"/>
+  <text x="1055" y="587" class="small" text-anchor="middle">findAll() · BusRepository</text>
+  <path d="M1170 625 H960" class="ret"/>
+  <text x="1065" y="617" class="small" text-anchor="middle">coordonnées, passagers, capacité</text>
+  <path d="M730 655 H300" class="ret"/>
+  <text x="515" y="647" class="small" text-anchor="middle">8. HTTP 200 · positions / remplissage</text>
+  <text x="290" y="690" class="small">GET /api/eta : authentification requise, sans contrôle ROLE_VOYAGEUR spécifique.</text>
+
+  <rect x="55" y="730" width="1410" height="145" class="frame"/>
+  <rect x="55" y="730" width="50" height="23" fill="#e2e8f0" stroke="#475569"/>
+  <text x="80" y="746" class="frameTitle" text-anchor="middle">alt</text>
+  <text x="117" y="746" class="guard">Affichage du prochain bus</text>
+  <path d="M55 797 H1465" class="sep"/>
+  <text x="120" y="777" class="guard">[aucun ETA]</text>
+  <path d="M290 785 H80" class="ret"/>
+  <text x="185" y="779" class="small" text-anchor="middle">9a. Afficher « Aucun bus »</text>
+  <text x="120" y="821" class="guard">[ETA disponible]</text>
+  <path d="M290 843 H80" class="ret"/>
+  <text x="185" y="836" class="small" text-anchor="middle">9b. Afficher ETA + taux + actions</text>
+  <text x="630" y="861" class="small">Badge : places disponibles / presque plein / complet</text>
+
+  <rect x="275" y="895" width="980" height="185" class="frame"/>
+  <rect x="275" y="895" width="50" height="23" fill="#e2e8f0" stroke="#475569"/>
+  <text x="300" y="911" class="frameTitle" text-anchor="middle">opt</text>
+  <text x="337" y="911" class="guard">[le voyageur appuie sur « Je monte »]</text>
+  <path d="M290 940 H500" class="call"/>
+  <text x="395" y="932" class="small" text-anchor="middle">10. POST /api/suivis + JWT</text>
+  <path d="M510 965 h24 v17 h-24" class="call"/>
+  <text x="540" y="969" class="small">Vérifier rôle VOYAGEUR</text>
+  <path d="M510 995 H720" class="call"/>
+  <text x="615" y="987" class="small" text-anchor="middle">requête autorisée</text>
+  <path d="M730 1025 H940" class="call"/>
+  <text x="835" y="1017" class="small" text-anchor="middle">11. TrackingController → TrackingService</text>
+  <path d="M950 1050 H1160" class="call"/>
+  <text x="1055" y="1042" class="small" text-anchor="middle">Vérifier puis save(SuiviTrajet)</text>
+  <path d="M1170 1062 H960" class="ret"/>
+  <path d="M950 1067 H740" class="ret"/>
+  <path d="M730 1072 H300" class="ret"/>
+  <text x="515" y="1062" class="small" text-anchor="middle">12. HTTP 201 · confirmation du suivi</text>
+
+  <rect x="55" y="1095" width="1410" height="310" class="frame"/>
+  <rect x="55" y="1095" width="52" height="23" fill="#e2e8f0" stroke="#475569"/>
+  <text x="81" y="1111" class="frameTitle" text-anchor="middle">loop</text>
+  <text x="118" y="1111" class="guard">[suivi actif, toutes les 10 s]</text>
+  <path d="M1390 1145 H1160" class="call"/>
+  <text x="1275" y="1137" class="small" text-anchor="middle">13. Lire suivis actifs</text>
+  <path d="M1390 1175 H960" class="call"/>
+  <text x="1175" y="1167" class="small" text-anchor="middle">14. Recalculer ETA</text>
+  <path d="M950 1205 H1160" class="call"/>
+  <text x="1055" y="1197" class="small" text-anchor="middle">relire réseau et bus</text>
+  <path d="M1170 1235 H960" class="ret"/>
+  <text x="1065" y="1227" class="small" text-anchor="middle">ETA actualisée</text>
+
+  <rect x="275" y="1260" width="1180" height="105" class="frame"/>
+  <rect x="275" y="1260" width="50" height="23" fill="#e2e8f0" stroke="#475569"/>
+  <text x="300" y="1276" class="frameTitle" text-anchor="middle">opt</text>
+  <text x="337" y="1276" class="guard">[seuil atteint et notification pas encore envoyée]</text>
+  <path d="M1390 1310 H1160" class="call"/>
+  <text x="1275" y="1302" class="small" text-anchor="middle">15. Enregistrer notification</text>
+  <path d="M1390 1340 H300" class="async"/>
+  <text x="845" y="1332" class="small" text-anchor="middle">16. Push WebSocket /user/queue/notifications</text>
+  <path d="M290 1375 H80" class="ret"/>
+  <text x="185" y="1367" class="small" text-anchor="middle">17. Afficher l’alerte au voyageur</text>
+
+  <text x="30" y="1445" class="sub">Pleine : appel · pointillée : retour · bleue ouverte : notification asynchrone.</text>
+  <text x="30" y="1462" class="sub">Lifelines regroupées par couche : EtaController/EtaService · RealtimeTransportController/RealtimeTransportService · TrackingController/TrackingService.</text>
+</svg>

@@ -1,0 +1,6 @@
+id,name,type,color,active
+1,Ligne T1,TRAM,#E53E3E,true
+2,Ligne T2,TRAM,#3182CE,true
+3,Bus 33,BUS,#38A169,true
+4,Bus 44,BUS,#D69E2E,true
+5,Metro M1,METRO,#805AD5,true
