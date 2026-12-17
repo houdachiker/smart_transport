@@ -41,11 +41,13 @@ public class OperationsScheduler {
                 Bus second = buses.get(i + 1);
                 int gap = Math.abs(positionIndex(second) - positionIndex(first));
                 if (gap < Math.max(1, Math.round(ligne.getFrequenceTheoriqueMin() * .4f))) {
-                    createAlertIfCooldown(ligne, first, TypeAlerte.BUNCHING, "Deux bus sont trop rapprochés.");
+                    createAlertIfCooldown(ligne, first, second, TypeAlerte.BUNCHING,
+                            "Deux bus sont trop rapprochés.", gapMinutes(first, second));
                 }
 
                 if (gap > Math.round(ligne.getFrequenceTheoriqueMin() * 1.6f)) {
-                    createAlertIfCooldown(ligne, second, TypeAlerte.SERVICE_GAP, "Intervalle de service supérieur à 160 %.");
+                    createAlertIfCooldown(ligne, second, null, TypeAlerte.SERVICE_GAP,
+                            "Intervalle de service supérieur à 160 %.", null);
                 }
             }
         }
@@ -62,10 +64,14 @@ public class OperationsScheduler {
             Bus bus = parseBusIndex(headway.trailingBus())
                     .filter(index -> index < buses.size())
                     .map(buses::get).orElse(null);
+            Bus busPrecedent = parseBusIndex(headway.leadingBus())
+                    .filter(index -> index < buses.size())
+                    .map(buses::get).orElse(null);
             String message = "Regroupement SUMO détecté à " + headway.stopName()
                     + " (headway " + Math.round(headway.headwaySeconds()) + " s, sévérité "
                     + headway.severity() + ").";
-            createAlertIfCooldown(line.get(), bus, TypeAlerte.BUNCHING, message);
+            createAlertIfCooldown(line.get(), bus, busPrecedent, TypeAlerte.BUNCHING,
+                    message, headway.headwaySeconds() / 60.0);
         }
         for (SumoDatasetService.Perturbation perturbation : sumoDatasetService.getPerturbations()) {
             Bus bus = parseBusIndex(perturbation.heldBus())
@@ -73,7 +79,7 @@ public class OperationsScheduler {
                     .map(buses::get).orElse(null);
             String message = "Retenue SUMO de " + Math.round(perturbation.extraSeconds())
                     + " s à " + perturbation.stopName() + " (regroupement observé).";
-            createAlertIfCooldown(line.get(), bus, TypeAlerte.BUNCHING, message);
+            createAlertIfCooldown(line.get(), bus, null, TypeAlerte.BUNCHING, message, null);
         }
     }
 
@@ -110,7 +116,7 @@ public class OperationsScheduler {
             if (arrival.delaySeconds() >= 180) {
                 String message = "Retard SUMO de " + Math.round(arrival.delaySeconds() / 60.0)
                         + " min à " + arrival.stopName() + ".";
-                createAlertIfCooldown(line.get(), bus, TypeAlerte.RETARD, message);
+                createAlertIfCooldown(line.get(), bus, null, TypeAlerte.RETARD, message, null);
             }
         }
     }
@@ -136,14 +142,30 @@ public class OperationsScheduler {
         return latitude * latitude + longitude * longitude;
     }
 
-    private void createAlertIfCooldown(Ligne ligne, Bus bus, TypeAlerte type, String message) {
-        if (!alerteRepository.findByLigneIdAndTypeAndBusIdAndDateCreationAfter(
-                ligne.getId(), type, bus == null ? null : bus.getId(), OffsetDateTime.now().minusMinutes(10))
-                .isEmpty()) return;
+    private void createAlertIfCooldown(Ligne ligne, Bus bus, Bus busSecond,
+                                       TypeAlerte type, String message, Double ecartMinutes) {
+        if (type == TypeAlerte.BUNCHING) {
+            Long busId = bus == null ? null : bus.getId();
+            Long busSecondId = busSecond == null ? null : busSecond.getId();
+            boolean dejaOuvert = alerteRepository.findByLigneIdAndTypeAndTraiteeFalse(
+                            ligne.getId(), TypeAlerte.BUNCHING)
+                    .stream()
+                    .anyMatch(alerte -> memePaire(
+                            alerte.getBus() == null ? null : alerte.getBus().getId(),
+                            alerte.getBusSecond() == null ? null : alerte.getBusSecond().getId(),
+                            busId, busSecondId));
+            if (dejaOuvert) return;
+        } else if (!alerteRepository.findByLigneIdAndTypeAndBusIdAndDateCreationAfter(
+                ligne.getId(), type, bus == null ? null : bus.getId(),
+                OffsetDateTime.now().minusMinutes(10)).isEmpty()) {
+            return;
+        }
         Alerte alert = new Alerte();
         alert.setType(type);
         alert.setLigne(ligne);
         alert.setBus(bus);
+        alert.setBusSecond(busSecond);
+        alert.setEcartMinutes(ecartMinutes);
         alert.setMessage(message);
         alert.setDateCreation(OffsetDateTime.now());
         alert.setTraitee(false);
@@ -152,6 +174,27 @@ public class OperationsScheduler {
         if (type == TypeAlerte.BUNCHING && bus != null) {
             createDriverRecommendation(ligne, bus);
         }
+    }
+
+    private boolean memePaire(Long premier, Long second, Long autrePremier, Long autreSecond) {
+        return (Objects.equals(premier, autrePremier) && Objects.equals(second, autreSecond))
+                || (Objects.equals(premier, autreSecond) && Objects.equals(second, autrePremier));
+    }
+
+    private Double gapMinutes(Bus first, Bus second) {
+        if (first.getLatitude() == null || first.getLongitude() == null
+                || second.getLatitude() == null || second.getLongitude() == null) return null;
+        double latitude = Math.toRadians(second.getLatitude() - first.getLatitude());
+        double longitude = Math.toRadians(second.getLongitude() - first.getLongitude());
+        double a = Math.sin(latitude / 2) * Math.sin(latitude / 2)
+                + Math.cos(Math.toRadians(first.getLatitude()))
+                * Math.cos(Math.toRadians(second.getLatitude()))
+                * Math.sin(longitude / 2) * Math.sin(longitude / 2);
+        double normalizedA = Math.min(1.0, Math.max(0.0, a));
+        double distanceKm = 6371 * 2 * Math.atan2(Math.sqrt(normalizedA), Math.sqrt(1 - normalizedA));
+        double vitesseKmh = (Optional.ofNullable(first.getVitesseKmh()).orElse(25.0)
+                + Optional.ofNullable(second.getVitesseKmh()).orElse(25.0)) / 2;
+        return vitesseKmh <= 0 ? null : distanceKm / vitesseKmh * 60;
     }
 
     private void createDriverRecommendation(Ligne ligne, Bus trailingBus) {

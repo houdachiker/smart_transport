@@ -1,15 +1,16 @@
-import React, { FormEvent, useEffect, useState } from 'react';
+import React, { FormEvent, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, BusFront, ClipboardList, Eye, EyeOff, Gauge, LayoutDashboard, LogIn, Map, MapPin, Menu, Settings, UserPlus, Users } from 'lucide-react';
+import { Activity, Bell, BusFront, CalendarDays, CheckCircle2, CircleAlert, ClipboardList, Clock3, Eye, EyeOff, Gauge, Home, Info, LayoutDashboard, LogOut, Map, MapPin, Menu, Route, Send, Settings, UserPlus, Users, Wrench } from 'lucide-react';
 import { api, AuthResponse, getAuthError, getStoredAuth, login, logout, register, Role } from './services/auth';
 import { createBus, createLine, createStation, deleteBus, deleteLine, deleteStation, fetchNetwork, Bus, Ligne, Station } from './services/network';
-import { BusPosition, fetchBusPositions, fetchEtas, subscribeToNotifications, updateBusFullStatus, updateDriverPosition, Eta } from './services/realtime';
+import { BusPosition, DriverPositionHistory, fetchDriverBusPosition, fetchDriverPositionHistory, fetchEtas, subscribeToBuses, subscribeToNotifications, updateBusFullStatus, updateDriverPosition, Eta } from './services/realtime';
 import { Alerte, fetchDriverRecommendations, fetchOperations, markAlertHandled, Punctualite, Recommandation } from './services/operations';
 import banner from './assets/banner.png';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 import './App.css';
 import RealtimeMap from './components/CarteReseau';
+import CarteHistoriqueChauffeur from './components/CarteHistoriqueChauffeur';
 import { EspaceVoyageur } from './pages/voyageur/EspaceVoyageur';
 import { EspaceAdmin } from './pages/admin/EspaceAdmin';
 
@@ -119,7 +120,7 @@ function Dashboard({ auth, onLogout }: { auth: AuthResponse; onLogout: () => voi
       <a className="nav-link" href="#activity"><Activity size={18} /><span>Activité du réseau</span></a>
       <a className="nav-link" href="#users"><Users size={18} /><span>Utilisateurs</span></a>
       {isAdmin && <button className={`nav-link ${adminOpen ? 'active' : ''}`} onClick={() => setAdminOpen(true)}><Settings size={18} /><span>Administration</span></button>}
-      <button className="nav-link logout-link" onClick={onLogout}><LogIn size={18} /><span>Déconnexion</span></button>
+      <button className="nav-link logout-link" onClick={onLogout}><LogOut size={18} /><span>Déconnexion</span></button>
     </aside>
     <main className="main-content">
       <header className="topbar"><div><div className="eyebrow">CASABLANCA · RÉSEAU INTELLIGENT</div><h1 className="page-title">Bonjour, {auth.nom}</h1></div><div className="user-chip"><span>{roleLabels[auth.role]}</span><span className="avatar">{auth.nom[0]}</span></div></header>
@@ -141,34 +142,147 @@ function Dashboard({ auth, onLogout }: { auth: AuthResponse; onLogout: () => voi
   </div>;
 }
 
+type DriverTripPeriod = 'today' | 'week' | 'month' | 'custom';
+interface DriverTrip {
+  id: string;
+  points: DriverPositionHistory[];
+  start: Date;
+  end: Date;
+  durationMinutes: number;
+  distanceKm: number;
+}
+
+function getLocalDateInputValue(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function getTripStartTime(period: DriverTripPeriod, customDate: string) {
+  const start = period === 'custom' ? new Date(`${customDate}T00:00:00`) : new Date();
+  start.setHours(0, 0, 0, 0);
+  if (period === 'week') start.setDate(start.getDate() - 6);
+  if (period === 'month') start.setDate(1);
+  return start.toISOString();
+}
+
+function getDistanceKm(first: DriverPositionHistory, second: DriverPositionHistory) {
+  const radians = (degrees: number) => degrees * Math.PI / 180;
+  const latitudeDelta = radians(second.latitude - first.latitude);
+  const longitudeDelta = radians(second.longitude - first.longitude);
+  const a = Math.sin(latitudeDelta / 2) ** 2
+    + Math.cos(radians(first.latitude)) * Math.cos(radians(second.latitude))
+    * Math.sin(longitudeDelta / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getDriverTrips(points: DriverPositionHistory[]): DriverTrip[] {
+  const groups: DriverPositionHistory[][] = [];
+  points.forEach((point) => {
+    const currentGroup = groups[groups.length - 1];
+    const previous = currentGroup?.[currentGroup.length - 1];
+    if (!previous || new Date(point.horodatage).getTime() - new Date(previous.horodatage).getTime() > 30 * 60 * 1000) {
+      groups.push([point]);
+    } else {
+      currentGroup.push(point);
+    }
+  });
+  return groups.map((group) => {
+    const start = new Date(group[0].horodatage);
+    const end = new Date(group[group.length - 1].horodatage);
+    const drivingSeconds = group.slice(1).reduce((total, point, index) => {
+      const previous = group[index];
+      const elapsedSeconds = (new Date(point.horodatage).getTime() - new Date(previous.horodatage).getTime()) / 1000;
+      return total + (point.vitesseKmh > 1 && elapsedSeconds <= 120 ? elapsedSeconds : 0);
+    }, 0);
+    const distanceKm = group.slice(1).reduce((total, point, index) => {
+      const previous = group[index];
+      const distance = getDistanceKm(previous, point);
+      return total + (distance <= 0.5 ? distance : 0);
+    }, 0);
+    return {
+      id: `${group[0].busId}-${group[0].horodatage}`,
+      points: group,
+      start,
+      end,
+      durationMinutes: Math.round(drivingSeconds / 60),
+      distanceKm,
+    };
+  }).reverse();
+}
+
+function formatDuration(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return hours > 0 ? `${hours} h ${String(remainingMinutes).padStart(2, '0')} min` : `${remainingMinutes} min`;
+}
+
 function EspaceChauffeur({ auth, onLogout }: { auth: AuthResponse; onLogout: () => void }) {
   const [sidebarExpanded, setSidebarExpanded] = useState(() => window.innerWidth > 900);
-  return <div className={`app-shell driver-shell ${sidebarExpanded ? 'driver-sidebar-expanded' : ''}`}>
+  const [activeSection, setActiveSection] = useState('chauffeur');
+  useEffect(() => {
+    function closeSidebarOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setSidebarExpanded(false);
+    }
+    window.addEventListener('keydown', closeSidebarOnEscape);
+    return () => window.removeEventListener('keydown', closeSidebarOnEscape);
+  }, []);
+  useEffect(() => {
+    window.history.replaceState(null, '', `#${activeSection}`);
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(activeSection)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeSection]);
+  function navigateToSection(event: React.MouseEvent<HTMLAnchorElement>, section: string) {
+    event.preventDefault();
+    setActiveSection(section);
+    if (window.innerWidth <= 800) setSidebarExpanded(false);
+  }
+  return <div className={`app-shell driver-shell ${sidebarExpanded ? 'driver-sidebar-expanded' : ''} ${activeSection === 'mes-trajets' ? 'driver-trips-view' : ''}`}>
+    {sidebarExpanded && window.innerWidth <= 800 && <button className="driver-sidebar-backdrop" type="button" aria-label="Fermer le menu" onClick={() => setSidebarExpanded(false)} />}
     <aside className="sidebar driver-sidebar" id="driver-navigation">
-      <div className="brand"><strong className="brand-mark">C</strong><span>CasaBus Smart</span></div>
-      <div className="nav-label">Espace chauffeur</div>
-      <a className="nav-link active" href="#chauffeur"><BusFront size={18} /><span>Espace chauffeur</span></a>
-      <a className="nav-link" href="#map"><Map size={18} /><span>Carte temps réel</span></a>
-      <button className="nav-link logout-link" onClick={onLogout}><LogIn size={18} /><span>Déconnexion</span></button>
-      <div className="driver-sidebar-note">CASABLANCA<br />RÉSEAU EN TEMPS RÉEL</div>
+      <a className="driver-brand" href="#chauffeur" aria-label="SmartBus, accueil" onClick={(event) => navigateToSection(event, 'chauffeur')}>
+        <span className="driver-brand-icon"><BusFront size={27} /></span>
+        <strong>SmartBus</strong>
+      </a>
+      <nav className="driver-navigation" aria-label="Navigation chauffeur">
+        <a className={`driver-nav-link ${activeSection === 'chauffeur' ? 'active' : ''}`} href="#chauffeur" onClick={(event) => navigateToSection(event, 'chauffeur')}><Home size={17} /><span>Accueil</span></a>
+        <a className={`driver-nav-link ${activeSection === 'mes-trajets' ? 'active' : ''}`} href="#mes-trajets" onClick={(event) => navigateToSection(event, 'mes-trajets')}><Map size={17} /><span>Mes trajets</span></a>
+      </nav>
+      <button className="driver-logout" onClick={onLogout}><LogOut size={16} /><span>Déconnexion</span></button>
+      <div className="driver-sidebar-skyline" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
     </aside>
     <main className="main-content driver-main">
-      <header className="topbar driver-topbar">
-        <button className="driver-menu-button" type="button" aria-label={sidebarExpanded ? 'Réduire le menu' : 'Déployer le menu'} aria-expanded={sidebarExpanded} aria-controls="driver-navigation" onClick={() => setSidebarExpanded((expanded) => !expanded)}><Menu size={20} /></button>
-        <div><div className="eyebrow">CASABLANCA · ESPACE CHAUFFEUR</div><h1 className="page-title">Tableau de bord</h1></div>
-        <div className="user-chip"><span>{roleLabels[auth.role]}</span><span className="avatar">{auth.nom[0]}</span></div>
-      </header>
       <div id="chauffeur">
-        <section className="driver-welcome">
+        <section className="driver-welcome" aria-label="Accueil chauffeur">
           <img src={banner} alt="" />
-          <div className="driver-welcome-content">
-            <span className="driver-welcome-kicker">VOTRE ESPACE DE CONDUITE</span>
-            <h2>Bonjour, {auth.nom} !</h2>
-            <p>Voici les informations de votre service en temps réel.</p>
-            <span className="driver-date"><MapPin size={14} /> Casablanca · Réseau CasaBus</span>
+          <button className="driver-menu-button" type="button" aria-label={sidebarExpanded ? 'Réduire le menu' : 'Déployer le menu'}
+            aria-expanded={sidebarExpanded} aria-controls="driver-navigation"
+            onClick={() => setSidebarExpanded((expanded) => !expanded)}><Menu size={20} /></button>
+          <div className="driver-avatar" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="48" fill="#d9eaff" />
+              <path d="M17 88c2-17 13-27 31-27s29 10 31 27" fill="#1769b7" />
+              <path d="M33 59l15 16 15-16-6-8H39z" fill="#fff" />
+              <path d="M31 40c0-17 7-25 17-25s17 8 17 25v8c0 12-8 20-17 20s-17-8-17-20z" fill="#e7a77e" />
+              <path d="M28 39c0-19 8-29 21-29 11 0 19 8 19 24-5-2-9-6-11-11-6 7-16 10-29 10z" fill="#14213d" />
+              <path d="M27 29c4-13 12-19 23-19s19 6 22 19H27z" fill="#163c72" />
+              <path d="M26 27h48v6H26z" fill="#f5c518" />
+              <circle cx="42" cy="42" r="2" fill="#14213d" /><circle cx="55" cy="42" r="2" fill="#14213d" />
+              <path d="M43 52c3 3 7 3 10 0" fill="none" stroke="#9e553d" strokeWidth="2" strokeLinecap="round" />
+              <path d="M37 78l11-8 11 8-5 10H42z" fill="#f5c518" />
+            </svg>
+            <span />
           </div>
+          <div className="driver-welcome-content">
+            <h1>Bonjour, {auth.nom} ! 👋</h1>
+            <p>{activeSection === 'mes-trajets' ? 'Voici un aperçu de vos trajets récents' : 'Voici un aperçu de votre activité aujourd’hui'}</p>
+          </div>
+          <span className="driver-date-chip"><CalendarDays size={15} />{new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}<span className="driver-date-chevron">⌄</span></span>
         </section>
-        <DriverPanel auth={auth} />
+        <DriverPanel auth={auth} activeSection={activeSection} onNavigate={setActiveSection} />
       </div>
     </main>
   </div>;
@@ -238,57 +352,228 @@ function EtaPanel() {
   return <section className="eta-panel card"><div className="card-heading"><div><h2>Prochains bus</h2><span className="eyebrow">ETA calculée selon trafic et position</span></div><div className="eta-filters"><select value={lineId} onChange={(event) => setLineId(Number(event.target.value))}>{lines.map((line) => <option key={line.id} value={line.id}>Ligne {line.numero}</option>)}</select><select value={stationId} onChange={(event) => setStationId(Number(event.target.value))}>{stations.map((station) => <option key={station.id} value={station.id}>{station.nom}</option>)}</select><button className="primary-button" onClick={() => void search()}>{loading ? '...' : 'Rechercher'}</button></div></div><div className="eta-list">{etas.length === 0 ? <span className="eyebrow">Sélectionnez une ligne et une station pour consulter les prochains passages.</span> : etas.map((eta) => <div className="eta-row" key={eta.busId}><strong>{eta.estimatedArrivalMinutes} min</strong><span>{eta.immatriculation}</span><span className={eta.complet ? 'eta-full' : 'eta-available'}>{eta.complet ? 'Complet' : 'Places disponibles'}</span><small>Confiance {Math.round(eta.confidence * 100)}%</small></div>)}</div></section>;
 }
 
-function DriverPanel({ auth }: { auth: AuthResponse }) {
-  const [positions, setPositions] = useState<BusPosition[]>([]);
+function DriverPanel({ auth, activeSection, onNavigate }: { auth: AuthResponse; activeSection: string; onNavigate: (section: string) => void }) {
+  const [bus, setBus] = useState<BusPosition | null>(null);
   const [recommandations, setRecommandations] = useState<Recommandation[]>([]);
   const [notifications, setNotifications] = useState<string[]>([]);
   const [sharing, setSharing] = useState(false);
-  const [full, setFull] = useState(false);
-  const bus = positions[0];
+  const [serviceError, setServiceError] = useState('');
+  const [historyPeriod, setHistoryPeriod] = useState<DriverTripPeriod>('today');
+  const [customDate, setCustomDate] = useState(() => getLocalDateInputValue(new Date()));
+  const [history, setHistory] = useState<DriverPositionHistory[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+  const [selectedTripId, setSelectedTripId] = useState<string | null>(null);
   useEffect(() => {
-    fetchBusPositions().then(setPositions).catch(() => undefined);
-    fetchDriverRecommendations().then(setRecommandations).catch(() => undefined);
-    return subscribeToNotifications(auth.token, (notification) => setNotifications((items) => [notification, ...items].slice(0, 5)));
+    fetchDriverBusPosition().then(setBus).catch(() => setServiceError('Aucun bus affecté ou impossible de charger le service.'));
+    fetchDriverRecommendations().then(setRecommandations).catch(() => setServiceError('Impossible de charger les consignes du chauffeur.'));
+    const unsubscribeBuses = subscribeToBuses((position) => {
+      setBus((current) => current?.busId === position.busId ? position : current);
+    });
+    const unsubscribeNotifications = subscribeToNotifications(auth.token, (notification) =>
+      setNotifications((items) => [notification, ...items].slice(0, 5)));
+    return () => {
+      unsubscribeBuses();
+      unsubscribeNotifications();
+    };
   }, [auth.token]);
+  const historySince = useMemo(() => getTripStartTime(historyPeriod, customDate), [historyPeriod, customDate]);
+  useEffect(() => {
+    if (activeSection !== 'mes-trajets') return;
+    let active = true;
+    setHistoryError('');
+    let firstLoad = true;
+    const loadHistory = () => {
+      if (firstLoad) setHistoryLoading(true);
+      fetchDriverPositionHistory(historySince)
+        .then((positions) => {
+          if (active) {
+            setHistory(positions);
+            if (firstLoad) setSelectedTripId(null);
+          }
+        })
+        .catch(() => {
+          if (active) setHistoryError('Impossible de charger l’historique des positions.');
+        })
+        .finally(() => {
+          if (active && firstLoad) setHistoryLoading(false);
+          firstLoad = false;
+        });
+    };
+    loadHistory();
+    const refresh = window.setInterval(loadHistory, 30000);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+    };
+  }, [activeSection, historySince]);
   useEffect(() => {
     if (!sharing || !bus) return;
     const send = () => navigator.geolocation.getCurrentPosition(
       (location) => void updateDriverPosition({ busId: bus.busId, latitude: location.coords.latitude, longitude: location.coords.longitude, vitesseKmh: Math.max(0, (location.coords.speed ?? 0) * 3.6) }),
-      () => undefined,
+      () => setServiceError('Position GPS indisponible. Autorisez la géolocalisation pour partager votre position.'),
     );
     send();
     const interval = window.setInterval(send, 5000);
     return () => window.clearInterval(interval);
   }, [sharing, bus]);
   const occupancy = bus && bus.capacite > 0 ? Math.round((bus.nbPassagers / bus.capacite) * 100) : 0;
+  async function toggleFullStatus() {
+    if (!bus) return;
+    setServiceError('');
+    try {
+      setBus(await updateBusFullStatus(bus.busId, !bus.complet));
+    } catch {
+      setServiceError('Impossible de mettre à jour le statut de remplissage du bus.');
+    }
+  }
+  function togglePositionSharing() {
+    setServiceError('');
+    if (!sharing && !navigator.geolocation) {
+      setServiceError('La géolocalisation n’est pas disponible sur cet appareil.');
+      return;
+    }
+    setSharing((active) => !active);
+  }
+  const trips = useMemo(() => getDriverTrips(history), [history]);
+  const selectedTrip = trips.find((trip) => trip.id === selectedTripId) ?? trips[0] ?? null;
+  const totalDuration = trips.reduce((total, trip) => total + trip.durationMinutes, 0);
+  const totalDistance = trips.reduce((total, trip) => total + trip.distanceKm, 0);
+  const mapBus = !selectedTrip && historyPeriod === 'today' ? bus : null;
+  const notificationRows = [
+    ...notifications.map((message, index) => ({
+      id: `live-${index}-${message}`,
+      title: 'Notification en direct',
+      message,
+      date: new Date(),
+      warning: true,
+    })),
+    ...recommandations.map((recommendation) => ({
+      id: `recommendation-${recommendation.id}`,
+      title: recommendation.type.replace(/_/g, ' '),
+      message: recommendation.description,
+      date: new Date(recommendation.dateCreation),
+      warning: recommendation.type.includes('AUGMENTER'),
+    })),
+  ].sort((first, second) => second.date.getTime() - first.date.getTime());
+  if (activeSection === 'consignes') {
+    return <>
+      <section className="driver-page-heading" id="consignes">
+        <div className="driver-trip-title"><Bell size={22} /><div><h1>Mes notifications</h1><p>Consignes de service et notifications reçues.</p></div></div>
+        <button className="driver-notifications-back" type="button" onClick={() => onNavigate('chauffeur')}><Home size={14} />Retour à l’accueil</button>
+      </section>
+      <section className="card driver-notifications-page">
+        {notificationRows.length === 0
+          ? <p className="driver-trip-empty">Aucune notification pour le moment.</p>
+          : notificationRows.map((notification) => (
+            <article className="driver-notification-row" key={notification.id}>
+              <span className={`driver-notification-icon ${notification.warning ? 'warning' : 'info'}`}>
+                {notification.warning ? <CircleAlert size={15} /> : <Info size={15} />}
+              </span>
+              <span><strong>{notification.title}</strong><small>{notification.message}</small></span>
+              <time>{notification.date.toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</time>
+            </article>
+          ))}
+      </section>
+    </>;
+  }
+  if (activeSection === 'mes-trajets') {
+    return <>
+      {(serviceError || historyError) && <p className="driver-service-error" role="alert">{serviceError || historyError}</p>}
+      <section className="driver-page-heading" id="mes-trajets">
+        <div className="driver-trip-title"><MapPin size={22} /><div><h1>Mes trajets</h1><p>Consultez vos trajets, suivez votre activité et votre historique.</p></div></div>
+        <div className="driver-trip-periods" role="tablist" aria-label="Période des trajets">
+          {([
+            ['today', 'Aujourd’hui'],
+            ['week', '7 derniers jours'],
+            ['month', 'Ce mois'],
+            ['custom', 'Personnalisé'],
+          ] as const).map(([period, label]) => (
+            <button key={period} type="button" role="tab" aria-selected={historyPeriod === period}
+              className={historyPeriod === period ? 'active' : ''}
+              onClick={() => setHistoryPeriod(period)}>
+              <CalendarDays size={13} />{label}
+            </button>
+          ))}
+          {historyPeriod === 'custom' && <input aria-label="Choisir une date" type="date" value={customDate} max={getLocalDateInputValue(new Date())}
+            onChange={(event) => setCustomDate(event.target.value)} />}
+        </div>
+      </section>
+      <section className="driver-trip-stats" aria-label="Résumé de l’activité">
+        <article className="card driver-trip-stat"><span className="driver-trip-stat-icon blue"><BusFront size={19} /></span><div><span>Trajets enregistrés</span><strong>{historyLoading ? '…' : trips.length}</strong><small>sur la période</small></div></article>
+        <article className="card driver-trip-stat"><span className="driver-trip-stat-icon purple"><Clock3 size={19} /></span><div><span>Temps de conduite</span><strong>{historyLoading ? '…' : formatDuration(totalDuration)}</strong><small>durée des positions suivies</small></div></article>
+        <article className="card driver-trip-stat"><span className="driver-trip-stat-icon orange"><Route size={19} /></span><div><span>Distance enregistrée</span><strong>{historyLoading ? '…' : `${totalDistance.toFixed(1)} km`}</strong><small>estimée depuis le GPS</small></div></article>
+        <article className="card driver-trip-stat"><span className={`driver-trip-stat-icon ${sharing ? 'green' : 'blue'}`}><CheckCircle2 size={19} /></span><div><span>Statut du service</span><strong>{sharing ? 'En cours' : bus ? 'En pause' : 'Indisponible'}</strong><small>{bus ? `Ligne ${bus.ligneNumero ?? '—'}` : 'Aucun bus affecté'}</small></div></article>
+      </section>
+      <section className="driver-trip-content">
+        <article className="card driver-trip-map-card">
+          <div className="card-heading">
+            <div className="driver-card-heading"><MapPin size={19} /><div><h2>Itinéraire et positions GPS</h2><span className="eyebrow">{selectedTrip ? `${selectedTrip.points[0].immatriculation} · Ligne ${selectedTrip.points[0].ligneNumero ?? '—'}` : 'Parcours de la ligne et positions enregistrées'}</span></div></div>
+            <span className={`driver-trip-status ${sharing ? 'active' : ''}`}><i />{sharing ? 'En cours' : 'En pause'}</span>
+          </div>
+          <CarteHistoriqueChauffeur
+            points={selectedTrip?.points ?? []}
+            bus={mapBus}
+            ligneNumero={selectedTrip?.points[0].ligneNumero ?? mapBus?.ligneNumero ?? bus?.ligneNumero}
+          />
+          {selectedTrip && <div className="driver-trip-map-footer"><span><Clock3 size={14} />{formatDuration(selectedTrip.durationMinutes)}</span><span><Route size={14} />{selectedTrip.distanceKm.toFixed(1)} km enregistrés</span></div>}
+        </article>
+        <article className="card driver-trip-history">
+          <div className="card-heading"><div className="driver-card-heading"><Clock3 size={18} /><h2>Historique de mes trajets</h2></div><span className="driver-history-count">{trips.length} trajet{trips.length > 1 ? 's' : ''}</span></div>
+          <div className="driver-trip-list" aria-live="polite">
+            {historyLoading && <p className="driver-trip-empty">Chargement de l’historique…</p>}
+            {!historyLoading && trips.length === 0 && <p className="driver-trip-empty">Aucun trajet enregistré sur cette période.</p>}
+            {!historyLoading && trips.map((trip) => (
+              <button type="button" key={trip.id} className={`driver-trip-history-row ${selectedTrip?.id === trip.id ? 'selected' : ''}`}
+                onClick={() => setSelectedTripId(trip.id)}>
+                <span className="driver-history-icon"><BusFront size={15} /></span>
+                <span className="driver-history-main"><strong>{trip.start.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</strong><small>Ligne {trip.points[0].ligneNumero ?? '—'} · {trip.points[0].immatriculation}</small><small>{trip.points.length} positions GPS</small></span>
+                <span className="driver-history-metrics"><strong><Clock3 size={12} />{formatDuration(trip.durationMinutes)}</strong><small><Route size={12} />{trip.distanceKm.toFixed(1)} km</small><small>{trip.start.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} – {trip.end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</small></span>
+              </button>
+            ))}
+          </div>
+        </article>
+      </section>
+      <aside className="driver-trip-tip"><span>✦</span><div><strong>Bonne route !</strong><small>Votre historique reflète les positions GPS enregistrées pendant le partage.</small></div><BusFront size={34} /></aside>
+    </>;
+  }
   return <>
+    {serviceError && <p className="driver-service-error" role="alert">{serviceError}</p>}
     <section className="driver-stats-grid" aria-label="Indicateurs de service">
-      <article className="card driver-stat-card"><span className="driver-stat-icon"><BusFront size={20} /></span><div><span className="stat-label">Bus affecté</span><strong>{bus?.immatriculation ?? '—'}</strong><small>{bus ? `Ligne ${bus.ligneNumero ?? '—'}` : 'Aucun bus en service'}</small></div></article>
-      <article className="card driver-stat-card"><span className="driver-stat-icon green"><Activity size={20} /></span><div><span className="stat-label">Remplissage</span><strong>{bus ? `${occupancy}%` : '—'}</strong><small>{bus ? `${bus.nbPassagers} / ${bus.capacite} voyageurs` : 'Données indisponibles'}</small></div></article>
-      <article className="card driver-stat-card"><span className="driver-stat-icon purple"><Gauge size={20} /></span><div><span className="stat-label">Vitesse actuelle</span><strong>{bus ? `${Math.round(bus.vitesseKmh)} km/h` : '—'}</strong><small>{bus ? 'Dernier relevé du véhicule' : 'Données indisponibles'}</small></div></article>
-      <article className="card driver-stat-card"><span className="driver-stat-icon orange"><MapPin size={20} /></span><div><span className="stat-label">Position GPS</span><strong>{sharing ? 'Partagée' : 'En pause'}</strong><small>{sharing ? 'Visible sur la carte' : 'Partage désactivé'}</small></div></article>
+      <article className="card driver-stat-card"><span className="driver-stat-icon"><BusFront size={20} /></span><div><span className="stat-label">Bus affecté</span><strong>{bus?.immatriculation ?? '—'}</strong><small>{bus ? `Ligne ${bus.ligneNumero ?? '—'}` : 'Aucun bus en service'}</small></div><span className="driver-stat-arrow">›</span></article>
+      <article className="card driver-stat-card"><span className="driver-occupancy-ring" style={{ background: `conic-gradient(#18a558 ${Math.min(100, occupancy)}%, #e8eef7 0)` }}><span>{bus ? `${occupancy}%` : '—'}</span></span><div><span className="stat-label">Remplissage</span><strong>{bus ? `${bus.nbPassagers} / ${bus.capacite} voyageurs` : '—'}</strong></div><span className="driver-stat-arrow">›</span></article>
+      <article className="card driver-stat-card"><span className="driver-stat-icon purple"><Gauge size={20} /></span><div><span className="stat-label">Vitesse actuelle</span><strong>{bus ? `${Math.round(bus.vitesseKmh)} km/h` : '—'}</strong><small>{bus ? 'En déplacement' : 'Données indisponibles'}</small></div><span className="driver-stat-arrow">›</span></article>
+      <article className="card driver-stat-card"><span className="driver-stat-icon orange"><MapPin size={20} /></span><div><span className="stat-label">Prochain arrêt</span><strong>{sharing ? 'En déplacement' : 'En pause'}</strong><small>{sharing ? 'Position partagée' : 'Partage désactivé'}</small></div></article>
     </section>
-    <section className="driver-dashboard-grid">
+    <section className="driver-dashboard-grid" id="mes-trajets">
       <div className="card driver-map-card" id="map">
-        <div className="card-heading"><div><h2>Carte en temps réel</h2><span className="eyebrow">Suivez les bus du réseau</span></div><span className="driver-live-badge"><i /> En direct</span></div>
+        <div className="card-heading"><div className="driver-card-heading"><MapPin size={19} /><div><h2>Carte en temps réel</h2><span className="eyebrow">Suivez votre bus sur le réseau</span></div></div><span className="driver-live-badge"><i /> En direct <span className="driver-live-waves">◔</span></span></div>
         <RealtimeMap />
       </div>
       <div className="driver-side-column">
-        <section className="card driver-service-card">
-          <div className="card-heading"><div><h2>Mon service</h2><span className="eyebrow">{bus ? `${bus.immatriculation} · Ligne ${bus.ligneNumero ?? '—'}` : 'Affectation du véhicule'}</span></div><BusFront size={19} color="#1769e0" /></div>
+        <section className="card driver-service-card" id="mon-service">
+          <div className="card-heading"><div className="driver-service-heading"><Wrench size={20} /><div><h2>Mon service</h2></div></div><span className={`driver-service-state ${sharing ? 'is-active' : ''}`}><i />{sharing ? 'Actif' : 'En pause'}</span></div>
           <div className="driver-service-actions">
-            <p>{sharing ? 'Votre position est partagée avec les voyageurs.' : 'Activez le partage pour apparaître sur la carte.'}</p>
-            <button className="driver-primary-action" onClick={() => setSharing(!sharing)} disabled={!bus}>{sharing ? 'Arrêter le partage GPS' : 'Partager ma position'}</button>
-            <button className={`full-button ${full ? 'selected' : ''}`} onClick={() => { if (bus) { setFull(!full); void updateBusFullStatus(bus.busId, !full); } }} disabled={!bus}>{full ? 'Bus complet' : 'Places disponibles'}</button>
+            <div className="driver-assigned-bus" id="profil"><span><BusFront size={17} /></span><strong>{bus ? `${bus.immatriculation} · Ligne ${bus.ligneNumero ?? '—'}` : 'Aucun bus affecté'}</strong></div>
+            <p><CheckCircle2 size={15} />{sharing ? 'Votre position est partagée avec les voyageurs.' : 'Activez le partage pour apparaître sur la carte.'}</p>
+            <button className="driver-primary-action" onClick={togglePositionSharing} disabled={!bus}><Send size={15} />{sharing ? 'Arrêter le partage GPS' : 'Partager ma position'}</button>
+            <button id="parametres" className={`full-button ${bus?.complet ? 'selected' : ''}`} onClick={() => void toggleFullStatus()} disabled={!bus}>
+              {bus?.complet ? <><CircleAlert size={15} /> Bus complet</> : <><MapPin size={15} /> Places disponibles</>}
+            </button>
           </div>
         </section>
-        <section className="card driver-recommendations">
-          <div className="card-heading"><div><h2>Informations utiles</h2><span className="eyebrow">Alertes et consignes</span></div><span className="avatar">{recommandations.length + notifications.length}</span></div>
+        <section className="card driver-recommendations" id="consignes">
+          <div className="card-heading"><div className="driver-notifications-heading"><Bell size={17} /><h2>Notifications utiles</h2></div><button className="driver-see-all" type="button" onClick={() => onNavigate('consignes')}>Voir tout <span>→</span></button></div>
           <div className="notification-list">
-            {notifications.map((notification, index) => <div className="notification-item driver-notification" key={`${notification}-${index}`}>{notification}</div>)}
-            {recommandations.length === 0 && notifications.length === 0
-              ? <span className="eyebrow">Aucune information pour le moment.</span>
-              : recommandations.map((recommendation) => <div className="recommendation-row" key={recommendation.id}><strong>{recommendation.type}</strong><span>{recommendation.trancheHoraire} · {recommendation.immatriculation ?? 'Votre bus'}</span><small>{recommendation.description}</small></div>)}
+            {notifications.map((notification, index) => <div className="driver-notification-row" key={`${notification}-${index}`}><span className="driver-notification-icon warning"><CircleAlert size={15} /></span><span>{notification}</span><time>À l’instant</time></div>)}
+            {recommandations.map((recommendation) => <div className="driver-notification-row" key={recommendation.id}>
+              <span className={`driver-notification-icon ${recommendation.type.includes('AUGMENTER') ? 'warning' : 'info'}`}>
+                {recommendation.type.includes('AUGMENTER') ? <CircleAlert size={15} /> : <Info size={15} />}
+              </span>
+              <span><strong>{recommendation.type.replace(/_/g, ' ')}</strong><small>{recommendation.description}</small></span>
+              <time>{new Date(recommendation.dateCreation).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</time>
+            </div>)}
+            {recommandations.length === 0 && notifications.length === 0 && <p className="driver-no-notifications">Aucune notification pour le moment.</p>}
           </div>
         </section>
       </div>

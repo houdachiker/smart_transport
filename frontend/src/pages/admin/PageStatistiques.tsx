@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { AlertTriangle, Bus as IconeBus, Gauge, Layers, Lightbulb } from 'lucide-react';
-import { Carte, couleurNiveau, Entete, Legende, niveauRemplissage, StatCard } from './ui';
+import { Carte, Entete, StatCard } from './ui';
 import { DonneesAdmin } from './useDonneesAdmin';
 
 const typesReco: Record<string, string> = {
@@ -10,17 +10,11 @@ const typesReco: Record<string, string> = {
 };
 
 export function PageStatistiques({ d, allerA }: { d: DonneesAdmin; allerA: (page: string) => void }) {
-  const parHeure = new Map<number, { somme: number; n: number }>();
-  d.frequentation.forEach((f) => {
-    const e = parHeure.get(f.heure) ?? { somme: 0, n: 0 };
-    e.somme += f.occupationMoyenne;
-    e.n += 1;
-    parHeure.set(f.heure, e);
-  });
-  const brut = [...parHeure.entries()].sort((a, b) => a[0] - b[0])
-    .map(([h, e]) => ({ heure: `${String(h).padStart(2, '0')}h`, valeur: e.somme / e.n }));
-  const echelle = Math.max(0, ...brut.map((b) => b.valeur)) <= 1.5 ? 100 : 1;
-  const donnees = brut.map((b) => ({ heure: b.heure, valeur: Math.round(b.valeur * echelle) }));
+  const donnees = d.remplissageHoraire.map(({ heure, tauxMoyen }) => ({
+    heure: `${String(heure).padStart(2, '0')}h`,
+    valeur: Math.round(tauxMoyen),
+  }));
+  const aDesDonnees = donnees.some((point) => point.valeur > 0);
 
   const moyennePonct = d.ponctualite.length
     ? Math.round(d.ponctualite.reduce((s, p) => s + p.tauxPonctualite, 0) / d.ponctualite.length) : null;
@@ -35,17 +29,26 @@ export function PageStatistiques({ d, allerA }: { d: DonneesAdmin; allerA: (page
     </div>
     <div className="mt-4 grid grid-cols-[1.6fr_1fr] gap-4">
       <Carte>
-        <div className="mb-3 flex items-center justify-between"><h2 className="font-extrabold">Remplissage par heure</h2><Legende /></div>
-        {donnees.length === 0
-          ? <p className="py-10 text-center text-sm text-slate-500">Les données de fréquentation apparaîtront après l'agrégation.</p>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-extrabold">Remplissage par heure</h2>
+          <div className="flex gap-3 text-xs text-slate-600">
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#2F9E6E]" />&lt; 60 %</span>
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#F59E0B]" />60-90 %</span>
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#E5484D]" />&gt; 90 %</span>
+          </div>
+        </div>
+        {!aDesDonnees
+          ? <p className="py-10 text-center text-sm text-slate-500">Aucune donnée</p>
           : <ResponsiveContainer width="100%" height={320}>
             <BarChart data={donnees}>
               <CartesianGrid vertical={false} stroke="#E8EAF0" />
-              <XAxis dataKey="heure" tick={{ fontSize: 11 }} />
+              <XAxis dataKey="heure" interval={0} angle={-45} textAnchor="end" height={55} tick={{ fontSize: 10 }} />
               <YAxis domain={[0, 100]} tickFormatter={(v) => `${String(v)} %`} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v) => `${String(v)} %`} />
               <Bar dataKey="valeur" radius={[6, 6, 0, 0]}>
-                {donnees.map((x) => <Cell key={x.heure} fill={couleurNiveau[niveauRemplissage(x.valeur)]} />)}
+                {donnees.map((x) => (
+                  <Cell key={x.heure} fill={x.valeur > 90 ? '#E5484D' : x.valeur >= 60 ? '#F59E0B' : '#2F9E6E'} />
+                ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>}

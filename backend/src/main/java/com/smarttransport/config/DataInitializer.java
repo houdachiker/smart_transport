@@ -14,8 +14,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
@@ -26,6 +28,7 @@ public class DataInitializer implements CommandLineRunner {
     private final StationRepository stationRepository;
     private final LigneStationRepository ligneStationRepository;
     private final BusRepository busRepository;
+    private final FrequentationHoraireRepository frequentationRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
     private final ObjectMapper objectMapper;
@@ -35,6 +38,7 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         if (ligneRepository.count() > 0) {
             ensureDemoDrivers();
+            ensureDemoFrequentation();
             log.info("Demo network already present, skipping initialization.");
             return;
         }
@@ -98,6 +102,7 @@ public class DataInitializer implements CommandLineRunner {
         createUser("Administrateur Démo", "admin@casabus.ma", "demo1234", Administrateur.class);
         createUser("Gestionnaire Démo", "gestionnaire@casabus.ma", "demo1234", Gestionnaire.class);
         ensureDemoDrivers();
+        ensureDemoFrequentation();
         for (int i = 1; i <= 3; i++) {
             Voyageur voyageur = new Voyageur();
             voyageur.setNom("Voyageur " + i);
@@ -108,6 +113,30 @@ public class DataInitializer implements CommandLineRunner {
 
         log.info("SUMO network initialized: {} lines, {} stations, 12 buses and 8 users.",
                 lignes.size(), stations.size());
+    }
+
+    private void ensureDemoFrequentation() {
+        int[] heures = {6, 8, 12, 18, 21};
+        double[] taux = {24, 82, 39, 86, 27};
+        Set<Integer> heuresExistantes = new HashSet<>();
+        frequentationRepository.findAll().forEach(item -> {
+            if (item.getHeureDebut() != null) heuresExistantes.add(item.getHeureDebut());
+        });
+        List<Ligne> lignes = ligneRepository.findAll();
+        for (int heureIndex = 0; heureIndex < heures.length; heureIndex++) {
+            if (heuresExistantes.contains(heures[heureIndex])) continue;
+            for (int index = 0; index < lignes.size(); index++) {
+                FrequentationHoraire item = new FrequentationHoraire();
+                double tauxLigne = taux[heureIndex] + (index % 3) * 2;
+                item.setLigne(lignes.get(index));
+                item.setHeureDebut(heures[heureIndex]);
+                item.setOccupationMoyenne(tauxLigne);
+                item.setNombrePassagers((int) Math.round(tauxLigne * 80 / 100));
+                frequentationRepository.save(item);
+            }
+            heuresExistantes.add(heures[heureIndex]);
+        }
+        log.info("Demo hourly occupancy data initialized with morning and evening peaks.");
     }
 
     private void ensureDemoDrivers() {

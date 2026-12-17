@@ -15,6 +15,16 @@ export interface BusPosition {
   derniereMiseAJour?: string;
 }
 
+export interface DriverPositionHistory {
+  busId: number;
+  immatriculation: string;
+  ligneNumero?: string;
+  latitude: number;
+  longitude: number;
+  vitesseKmh: number;
+  horodatage: string;
+}
+
 export interface Eta {
   stopId: number;
   stopName: string;
@@ -29,6 +39,14 @@ export interface Eta {
 
 export async function fetchBusPositions(): Promise<BusPosition[]> {
   return (await api.get<BusPosition[]>('/bus/positions')).data;
+}
+
+export async function fetchDriverBusPosition(): Promise<BusPosition> {
+  return (await api.get<BusPosition>('/chauffeur/bus')).data;
+}
+
+export async function fetchDriverPositionHistory(depuis: string): Promise<DriverPositionHistory[]> {
+  return (await api.get<DriverPositionHistory[]>('/chauffeur/historique', { params: { depuis } })).data;
 }
 
 export async function fetchEtas(ligneId: number, stationId: number): Promise<Eta[]> {

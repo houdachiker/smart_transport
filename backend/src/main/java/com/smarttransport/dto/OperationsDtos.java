@@ -11,12 +11,15 @@ public final class OperationsDtos {
     }
 
     public record AlerteResponse(Long id, String type, Long ligneId, String ligneNumero,
-                                 Long busId, String message, OffsetDateTime dateCreation,
-                                 boolean traitee) {
+                                 Long busId, Long busSecondId, Double ecartMinutes,
+                                 String message, OffsetDateTime dateCreation, boolean traitee) {
     }
 
     public record FrequentationResponse(Long ligneId, String ligneNumero, Integer heure,
                                         long passages, long passagers, double occupationMoyenne) {
+    }
+
+    public record RemplissageHoraireResponse(int heure, double tauxMoyen) {
     }
 
     public record RecommandationResponse(Long id, Long ligneId, String ligneNumero,

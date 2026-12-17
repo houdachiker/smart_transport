@@ -19,4 +19,9 @@ public final class PositionDtos {
                               Integer nbPassagers, Integer capacite, boolean complet,
                               OffsetDateTime derniereMiseAJour) {
     }
+
+    public record DriverPositionHistory(Long busId, String immatriculation, String ligneNumero,
+                                        Double latitude, Double longitude, Double vitesseKmh,
+                                        OffsetDateTime horodatage) {
+    }
 }

@@ -14,6 +14,8 @@ public class Alerte {
     @Enumerated(EnumType.STRING) @Column(nullable = false) private TypeAlerte type;
     @ManyToOne(optional = false) @JoinColumn(name = "ligne_id") private Ligne ligne;
     @ManyToOne @JoinColumn(name = "bus_id") private Bus bus;
+    @ManyToOne @JoinColumn(name = "bus_second_id") private Bus busSecond;
+    @Column(name = "ecart_minutes") private Double ecartMinutes;
     @Column(nullable = false, length = 500) private String message;
     @Column(name = "date_creation", nullable = false) private OffsetDateTime dateCreation;
     @Column(nullable = false) private boolean traitee;

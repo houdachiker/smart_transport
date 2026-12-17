@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bus, fetchNetwork, Ligne, Station } from '../../services/network';
-import { Alerte, fetchOperations, Frequentation, Punctualite, Recommandation } from '../../services/operations';
+import { Alerte, fetchOperations, Frequentation, Punctualite, Recommandation, RemplissageHoraire } from '../../services/operations';
 import { BusPosition, fetchBusPositions, subscribeToBuses } from '../../services/realtime';
 
 export function useDonneesAdmin() {
@@ -11,6 +11,7 @@ export function useDonneesAdmin() {
   const [alertes, setAlertes] = useState<Alerte[]>([]);
   const [ponctualite, setPonctualite] = useState<Punctualite[]>([]);
   const [frequentation, setFrequentation] = useState<Frequentation[]>([]);
+  const [remplissageHoraire, setRemplissageHoraire] = useState<RemplissageHoraire[]>([]);
   const [recommandations, setRecommandations] = useState<Recommandation[]>([]);
   const [erreur, setErreur] = useState('');
   const [chargement, setChargement] = useState(true);
@@ -30,9 +31,10 @@ export function useDonneesAdmin() {
       setAlertes(ops.alertes);
       setPonctualite(ops.punctualite);
       setFrequentation(ops.frequentation);
+      setRemplissageHoraire(ops.remplissageHoraire);
       setRecommandations(ops.recommandations);
     } catch {
-      /* les données de gestion sont réservées au gestionnaire et à l'administrateur */
+      setErreur('Impossible de charger les données de gestion.');
     }
     setChargement(false);
   }, []);
@@ -53,7 +55,7 @@ export function useDonneesAdmin() {
     .map((id) => stations.find((s) => s.id === id))
     .filter((s): s is Station => Boolean(s));
 
-  return { lignes, stations, bus, positions, alertes, ponctualite, frequentation, recommandations,
+  return { lignes, stations, bus, positions, alertes, ponctualite, frequentation, remplissageHoraire, recommandations,
     erreur, chargement, recharger, ligneActive, arrets };
 }
 

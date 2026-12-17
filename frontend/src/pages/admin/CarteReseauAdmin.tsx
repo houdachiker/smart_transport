@@ -1,4 +1,5 @@
-import { MapContainer, Marker, Polyline, Popup, TileLayer } from 'react-leaflet';
+import { useEffect, useRef } from 'react';
+import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet';
 import type { LatLngBoundsExpression } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { createBusIcon, createStationIcon } from '../../components/MapIcons';
@@ -9,37 +10,66 @@ import sumoNetwork from './sumo-network.json';
 
 const CENTRE_CASABLANCA: [number, number] = [33.5731, -7.5898];
 
+function AjusterVueCarte({ bus, busSelectionneId }: { bus: BusPosition[]; busSelectionneId?: number }) {
+  const map = useMap();
+  const cadrageInitialEffectue = useRef(false);
+  const busSelectionne = bus.find((item) => item.busId === busSelectionneId);
+
+  useEffect(() => {
+    if (cadrageInitialEffectue.current) return;
+    const positions = bus.filter((position) =>
+      Number.isFinite(position.latitude) && Number.isFinite(position.longitude));
+    if (positions.length === 0) return;
+
+    if (positions.length === 1) {
+      map.setView([positions[0].latitude, positions[0].longitude], 14);
+    } else {
+      const bounds: LatLngBoundsExpression = positions.map((position): [number, number] =>
+        [position.latitude, position.longitude]);
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+    }
+    cadrageInitialEffectue.current = true;
+  }, [bus, map]);
+
+  useEffect(() => {
+    if (busSelectionneId == null || !busSelectionne
+      || !Number.isFinite(busSelectionne.latitude) || !Number.isFinite(busSelectionne.longitude)) return;
+    map.flyTo([busSelectionne.latitude, busSelectionne.longitude], Math.max(map.getZoom(), 15), {
+      animate: true,
+      duration: 0.5,
+    });
+  }, [busSelectionne?.latitude, busSelectionne?.longitude, busSelectionneId, map]);
+
+  return null;
+}
+
 export function CarteReseauAdmin({
   bus,
   alertes = [],
   hauteur = 520,
+  busSelectionneId,
 }: {
   bus: BusPosition[];
   alertes?: Alerte[];
   hauteur?: number;
+  busSelectionneId?: number;
 }) {
   const lignesSumo = sumoNetwork.lines;
   const stationsSumo = lignesSumo.flatMap((ligne) => ligne.stops);
+  const busAvecPosition = bus.filter((position) =>
+    Number.isFinite(position.latitude) && Number.isFinite(position.longitude));
   const stations = stationsSumo.filter(
     (station, index, all) => all.findIndex((candidate) => candidate.id === station.id) === index,
   );
-  const toutesLesCoordonnees: [number, number][] = stations.map((station) => [
-    station.latitude,
-    station.longitude,
-  ]);
-  const bounds: LatLngBoundsExpression | undefined =
-    toutesLesCoordonnees.length > 1 ? toutesLesCoordonnees : undefined;
-
   return (
     <div className="relative overflow-hidden rounded-2xl" style={{ height: hauteur }}>
       <MapContainer
         center={CENTRE_CASABLANCA}
-        zoom={11}
-        bounds={bounds}
-        boundsOptions={{ padding: [28, 28] }}
+        zoom={12}
         scrollWheelZoom
         className="h-full w-full"
       >
+        <AjusterVueCarte bus={bus} busSelectionneId={busSelectionneId} />
         <TileLayer
           attribution="&copy; OpenStreetMap contributors"
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -72,7 +102,7 @@ export function CarteReseauAdmin({
             </Popup>
           </Marker>
         ))}
-        {bus.map((position) => {
+        {busAvecPosition.map((position) => {
           const taux = tauxBus(position.nbPassagers, position.capacite);
           const niveau = niveauRemplissage(taux, position.complet);
           const couleur = couleurNiveau[niveau];
@@ -85,7 +115,7 @@ export function CarteReseauAdmin({
             <Marker
               key={position.busId}
               position={[position.latitude, position.longitude]}
-              icon={createBusIcon(alerteBunching ? '#ef4444' : couleur)}
+              icon={createBusIcon(couleur)}
               zIndexOffset={alerteBunching ? 1000 : 0}
             >
               <Popup>

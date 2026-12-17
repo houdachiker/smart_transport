@@ -11,6 +11,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.time.OffsetDateTime;
 
 @RestController
 @RequiredArgsConstructor
@@ -21,6 +22,18 @@ public class RealtimeTransportController {
     @GetMapping("/api/bus/positions")
     public List<BusPosition> positions() {
         return service.currentPositions();
+    }
+
+    @GetMapping("/api/chauffeur/bus")
+    @PreAuthorize("hasRole('CHAUFFEUR')")
+    public BusPosition busAffecte() {
+        return service.currentDriverPosition();
+    }
+
+    @GetMapping("/api/chauffeur/historique")
+    @PreAuthorize("hasRole('CHAUFFEUR')")
+    public List<DriverPositionHistory> historique(@RequestParam OffsetDateTime depuis) {
+        return service.driverPositionHistory(depuis);
     }
 
     @PostMapping("/api/chauffeur/position")

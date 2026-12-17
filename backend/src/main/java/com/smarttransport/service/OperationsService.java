@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
@@ -60,6 +62,24 @@ public class OperationsService {
     }
 
     @Transactional(readOnly = true)
+    public List<AlerteResponse> regroupements(OffsetDateTime depuis, boolean resolus) {
+        return alerteRepository.findByTypeAndDateCreationAfterOrderByDateCreationDesc(TypeAlerte.BUNCHING, depuis)
+                .stream()
+                .filter(alerte -> alerte.isTraitee() == resolus)
+                .map(this::toAlerte)
+                .toList();
+    }
+
+    @Transactional
+    public void resoudreRegroupement(Long id) {
+        Alerte alerte = alerteRepository.findById(id)
+                .filter(item -> item.getType() == TypeAlerte.BUNCHING)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Regroupement introuvable"));
+        alerte.setTraitee(true);
+        alerteRepository.save(alerte);
+    }
+
+    @Transactional(readOnly = true)
     public List<FrequentationResponse> frequentation() {
         if (!sumoDatasetService.getArrivals().isEmpty()) {
             return sumoDatasetService.datasetLine().map(line ->
@@ -77,6 +97,27 @@ public class OperationsService {
                         item.getHeureDebut(), 0, item.getNombrePassagers(),
                         item.getOccupationMoyenne() == null ? 0 : item.getOccupationMoyenne()))
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<RemplissageHoraireResponse> remplissageHoraireParHeure() {
+        double[] sommes = new double[24];
+        int[] nombres = new int[24];
+        frequentationRepository.findAll().forEach(item -> {
+            Integer heure = item.getHeureDebut();
+            Double occupation = item.getOccupationMoyenne();
+            if (heure != null && heure >= 0 && heure < 24 && occupation != null) {
+                sommes[heure] += occupation;
+                nombres[heure]++;
+            }
+        });
+
+        List<RemplissageHoraireResponse> resultat = new ArrayList<>(24);
+        for (int heure = 0; heure < 24; heure++) {
+            double moyenne = nombres[heure] == 0 ? 0 : sommes[heure] / nombres[heure];
+            resultat.add(new RemplissageHoraireResponse(heure, moyenne));
+        }
+        return resultat;
     }
 
     @Transactional(readOnly = true)
@@ -164,6 +205,8 @@ public class OperationsService {
     private AlerteResponse toAlerte(Alerte item) {
         return new AlerteResponse(item.getId(), item.getType().name(), item.getLigne().getId(),
                 item.getLigne().getNumero(), item.getBus() == null ? null : item.getBus().getId(),
+                item.getBusSecond() == null ? null : item.getBusSecond().getId(),
+                item.getEcartMinutes(),
                 item.getMessage(), item.getDateCreation(), item.isTraitee());
     }
 
