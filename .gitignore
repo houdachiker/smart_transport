@@ -1,0 +1,30 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Dependencies and build output
+**/node_modules/
+**/target/
+**/dist/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Root project documents
+/documents/
