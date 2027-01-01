@@ -203,17 +203,12 @@ docker compose up --build -d
 
 Les comptes sont créés au démarrage : `admin@casabus.ma`, `gestionnaire@casabus.ma`, `chauffeur1@casabus.ma` à `chauffeur12@casabus.ma` (un compte par bus simulé) et `voyageur1@casabus.ma` à `voyageur3@casabus.ma`. Mot de passe de démonstration : `demo1234`. Chaque chauffeur est automatiquement affecté au bus de même numéro (`chauffeur1` conduit `CASA-001`, etc.). Ce mot de passe est destiné uniquement au développement local.
 
-## Phases suivantes
+## Perspectives d'évolution
 
-1. Modèle JPA français, repositories, migrations et données Casablanca.
-2. Authentification JWT, rôles et écrans de connexion réels.
-3. CRUD réseau et administration.
-4. Positions chauffeur, WebSocket, simulateur et carte Leaflet.
-5. ETA et facteur de circulation.
-6. Suivis voyageurs et notifications.
-7. Retards, bunching, fréquentation et recommandations.
-8. Finitions, tests d'intégration et validation Docker complète.
-
+- Exploiter des traces GPS réelles du réseau Casabus et étendre la validation à plusieurs lignes.
+- Intégrer le modèle d'apprentissage automatique (ETA) au backend.
+- Utiliser des données de trafic en temps réel à la place des coefficients simulés.
+- Développer une application mobile avec notifications push.
 ## Licence
 
 MIT
