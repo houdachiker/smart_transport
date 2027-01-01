@@ -38,5 +38,34 @@ jobs:
           npm ci
           npm run build
 
-      - name: Build Docker images
-        run: docker compose build
+      - name: Start application
+        run: docker compose up -d --build
+
+      - name: Check frontend and API
+        run: |
+          set -e
+          for url in \
+            http://localhost:5173 \
+            http://localhost:8080/swagger-ui/index.html
+          do
+            echo "Waiting for $url"
+            for attempt in $(seq 1 60); do
+              if curl --fail --silent "$url" > /dev/null; then
+                echo "$url is responding"
+                break
+              fi
+              if [ "$attempt" -eq 60 ]; then
+                echo "Timeout waiting for $url"
+                exit 1
+              fi
+              sleep 5
+            done
+          done
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Stop application
+        if: always()
+        run: docker compose down --remove-orphans
